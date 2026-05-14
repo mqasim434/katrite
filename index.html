@@ -5,1399 +5,1392 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kartrite Resort — Book Your Stay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link
+href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;50
+0&display=swap" rel="stylesheet">
 <style>
-/* ── Reset & Base ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --navy: #0C3B6E;
-  --navy-dark: #071F3C;
-  --navy-mid: #185FA5;
-  --gold: #EF9F27;
-  --gold-dark: #BA7517;
-  --gold-light: #FAEEDA;
-  --green: #1D9E75;
-  --green-light: #EAF3DE;
-  --green-dark: #27500A;
-  --red: #E24B4A;
-  --red-light: #FCEBEB;
-  --amber-light: #FAEEDA;
-  --gray-50: #F8F7F4;
-  --gray-100: #EEEDE8;
-  --gray-200: #D3D1C7;
-  --gray-400: #888780;
-  --gray-700: #444441;
-  --gray-900: #1C1C1A;
-  --white: #FFFFFF;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
-  --transition: 0.18s ease;
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+ --navy:#0C3B6E;--navy-dark:#071F3C;--navy-mid:#185FA5;
+ --gold:#EF9F27;--gold-dark:#BA7517;--gold-light:#FAEEDA;
+ --green:#1D9E75;--green-light:#EAF3DE;--green-dark:#27500A;
+ --red:#E24B4A;--red-light:#FCEBEB;
+ --gray-50:#F8F7F4;--gray-100:#EEEDE8;--gray-200:#D3D1C7;
+ --gray-400:#888780;--gray-700:#444441;--gray-900:#1C1C1A;
+ --white:#FFFFFF;
+ --r-sm:6px;--r-md:10px;--r-lg:16px;
+ --sh-sm:0 1px 4px rgba(0,0,0,0.07);--sh-md:0 4px 16px rgba(0,0,0,0.1);
+ --t:0.18s ease;
+ --fd:'DM Serif Display',Georgia,serif;
+ --fb:'DM Sans',system-ui,sans-serif;
 }
-
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); background: var(--gray-50); color: var(--gray-900); font-size: 14px; line-height: 1.5; }
-
-/* ── Topbar ── */
-.topbar {
-  background: var(--navy-dark);
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 56px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.logo { display: flex; align-items: center; gap: 10px; }
-.logo-name { font-family: var(--font-display); color: #fff; font-size: 18px; line-height: 1; }
-.logo-tag { font-size: 10px; color: var(--gold); letter-spacing: 0.06em; font-weight: 300; }
-.logo-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.15); }
-.logo-boosur { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 300; }
-.topbar-nav { display: flex; gap: 24px; }
-.topbar-nav a { color: rgba(255,255,255,0.55); font-size: 13px; text-decoration: none; transition: color var(--transition); font-weight: 300; }
-.topbar-nav a:hover { color: #fff; }
-.topbar-book {
-  background: var(--gold);
-  color: var(--navy-dark);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 8px 18px;
-  border-radius: var(--radius-sm);
-  border: none;
-  cursor: pointer;
-  transition: background var(--transition);
-}
-.topbar-book:hover { background: var(--gold-dark); }
-
-/* ── Step pages ── */
-.step-page { display: none; }
-.step-page.active { display: block; }
-
-/* ── Progress header ── */
-.booking-header {
-  background: var(--navy);
-  padding: 20px 32px 24px;
-  color: #fff;
-}
-.booking-title { font-family: var(--font-display); font-size: 26px; margin-bottom: 2px; }
-.booking-dates { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 18px; font-weight: 300; }
-.progress-track { display: flex; align-items: center; gap: 0; }
-.prog-item { display: flex; align-items: center; gap: 8px; }
-.prog-circle {
-  width: 26px; height: 26px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 500; flex-shrink: 0;
-  transition: all var(--transition);
-}
-.prog-circle.done { background: var(--gold); color: var(--navy-dark); }
-.prog-circle.active { background: #fff; color: var(--navy); }
-.prog-circle.inactive { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.4); }
-.prog-text { font-size: 12px; white-space: nowrap; }
-.prog-text.active { color: #fff; font-weight: 500; }
-.prog-text.done { color: var(--gold); }
-.prog-text.inactive { color: rgba(255,255,255,0.35); }
-.prog-line { flex: 1; height: 1px; background: rgba(255,255,255,0.15); margin: 0 10px; min-width: 20px; }
-
-/* ── Layout ── */
-.booking-body { max-width: 1040px; margin: 0 auto; padding: 24px 24px 100px; }
-.two-col { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
-
-/* ── Banners ── */
-.banner {
-  border-radius: var(--radius-md);
-  padding: 11px 16px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.banner-green { background: var(--green-light); border: 1px solid #97C459; color: var(--green-dark); }
-.banner-blue { background: #E6F1FB; border: 1px solid #85B7EB; color: #0C447C; }
-.banner-gold { background: var(--gold-light); border: 1px solid #FAC775; color: #633806; }
-.banner-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-
-/* ── Section titles ── */
-.section-label { font-size: 11px; font-weight: 500; color: var(--gray-400); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
-.section-title { font-family: var(--font-display); font-size: 20px; color: var(--gray-900); margin-bottom: 4px; }
-.section-sub { font-size: 13px; color: var(--gray-400); margin-bottom: 18px; font-weight: 300; }
-
-/* ── Room cards ── */
-.rooms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.room-card {
-  background: var(--white);
-  border: 1.5px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.room-card:hover { border-color: var(--navy-mid); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-.room-card.selected { border-color: var(--navy); border-width: 2px; box-shadow: 0 0 0 3px rgba(12,59,110,0.1); }
-
-.room-thumb {
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  font-size: 36px;
-}
-.room-thumb.t1 { background: #EBF3FB; }
-.room-thumb.t2 { background: #E8F6F1; }
-.room-thumb.t3 { background: #FEF5E7; }
-.room-thumb.t4 { background: #FAECE7; }
-
-.avail-dot {
-  position: absolute; top: 10px; right: 10px;
-  padding: 3px 9px; border-radius: 20px;
-  font-size: 10px; font-weight: 500;
-  display: flex; align-items: center; gap: 4px;
-}
-.dot-green { background: #EAF3DE; color: #27500A; }
-.dot-yellow { background: #FAEEDA; color: #633806; }
-.dot-red { background: #FCEBEB; color: #791F1F; }
-.dot-sold { background: var(--gray-700); color: var(--gray-100); }
-.dot-indicator { width: 6px; height: 6px; border-radius: 50%; }
-.dot-green .dot-indicator { background: #3B6D11; }
-.dot-yellow .dot-indicator { background: #854F0B; }
-.dot-red .dot-indicator { background: #A32D2D; }
-.dot-sold .dot-indicator { background: #888780; }
-
-.room-info { padding: 13px 15px 14px; }
-.room-name { font-family: var(--font-display); font-size: 15px; color: var(--gray-900); margin-bottom: 3px; }
-.room-desc { font-size: 12px; color: var(--gray-400); margin-bottom: 10px; line-height: 1.4; font-weight: 300; }
-.room-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.pill { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 20px; padding: 3px 9px; font-size: 11px; color: var(--gray-700); }
-.room-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--gray-100); }
-.room-price-from { font-size: 11px; color: var(--gray-400); }
-.room-price-num { font-size: 17px; font-weight: 500; color: var(--gray-900); }
-.room-price-super { font-size: 11px; color: var(--gray-400); }
-.room-select-btn {
-  background: var(--navy);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 7px 15px;
-  font-size: 12px;
-  font-weight: 500;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: background var(--transition);
-}
-.room-select-btn:hover { background: var(--navy-mid); }
-.room-select-btn.active { background: var(--gold); color: var(--navy-dark); }
-
-/* ── Sidebar cards ── */
-.sidebar-card {
-  background: var(--white);
-  border: 1px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  margin-bottom: 14px;
-}
-.sidebar-card-title { font-size: 12px; font-weight: 500; color: var(--gray-900); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
-.sidebar-card-title svg { width: 16px; height: 16px; color: var(--navy-mid); flex-shrink: 0; }
-.incl-row { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--gray-700); margin-bottom: 8px; }
-.incl-row svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
-
-.selected-box {
-  background: #EBF3FB;
-  border: 1px solid #85B7EB;
-  border-radius: var(--radius-md);
-  padding: 13px 15px;
-}
-.selected-box-label { font-size: 10px; font-weight: 500; color: #185FA5; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }
-.selected-box-name { font-family: var(--font-display); font-size: 15px; color: #042C53; }
-.selected-box-price { font-size: 12px; color: #185FA5; margin-top: 2px; }
-
-/* ── Footer bar ── */
-.footer-bar {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: var(--white);
-  border-top: 1px solid var(--gray-100);
-  padding: 14px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 50;
-  box-shadow: 0 -2px 16px rgba(0,0,0,0.06);
-}
-.footer-info { font-size: 13px; color: var(--gray-400); }
-.footer-info strong { color: var(--gray-900); font-weight: 500; }
-.footer-btns { display: flex; gap: 10px; align-items: center; }
-.btn-back {
-  background: transparent;
-  border: 1px solid var(--gray-200);
-  color: var(--gray-700);
-  font-family: var(--font-body);
-  font-size: 13px;
-  padding: 9px 20px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.btn-back:hover { background: var(--gray-50); }
-.btn-next {
-  background: var(--navy);
-  color: #fff;
-  border: none;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 9px 24px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background var(--transition);
-}
-.btn-next:hover { background: var(--navy-mid); }
-.btn-next:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; }
-
-/* ── Step 2: Guests ── */
-.guest-section { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 16px; }
-.guest-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--gray-50); }
-.guest-row:last-child { border-bottom: none; }
-.guest-label { font-size: 14px; color: var(--gray-900); font-weight: 500; }
-.guest-label-sub { font-size: 12px; color: var(--gray-400); font-weight: 300; }
-.guest-counter { display: flex; align-items: center; gap: 14px; }
-.counter-btn {
-  width: 32px; height: 32px; border-radius: 50%;
-  border: 1px solid var(--gray-200);
-  background: var(--white);
-  font-size: 18px;
-  color: var(--navy);
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all var(--transition);
-  font-family: var(--font-body);
-}
-.counter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-.counter-btn:disabled { color: var(--gray-200); border-color: var(--gray-100); cursor: not-allowed; background: var(--white); }
-.counter-num { font-size: 18px; font-weight: 500; color: var(--gray-900); min-width: 24px; text-align: center; }
-
-.capacity-bar { margin-top: 16px; }
-.capacity-label { font-size: 12px; color: var(--gray-400); margin-bottom: 6px; display: flex; justify-content: space-between; }
-.capacity-track { height: 6px; background: var(--gray-100); border-radius: 3px; overflow: hidden; }
-.capacity-fill { height: 100%; border-radius: 3px; background: var(--green); transition: width var(--transition), background var(--transition); }
-
-.raffle-card {
-  background: linear-gradient(135deg, #FEF5E7 0%, #FAEEDA 100%);
-  border: 1px solid #FAC775;
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-.raffle-icon { font-size: 28px; flex-shrink: 0; }
-.raffle-title { font-family: var(--font-display); font-size: 16px; color: #633806; margin-bottom: 3px; }
-.raffle-sub { font-size: 12px; color: #854F0B; line-height: 1.4; }
-
-/* ── Step 3: Supersize ── */
-.super-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-.super-card {
-  background: var(--white);
-  border: 1.5px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  cursor: pointer;
-  transition: all var(--transition);
-  position: relative;
-}
-.super-card:hover { border-color: var(--navy-mid); }
-.super-card.selected { border-color: var(--gold); border-width: 2px; box-shadow: 0 0 0 3px rgba(239,159,39,0.12); }
-.super-badge {
-  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-  background: var(--gold); color: var(--navy-dark);
-  font-size: 10px; font-weight: 500;
-  padding: 3px 12px; border-radius: 20px;
-  white-space: nowrap;
-}
-.super-name { font-family: var(--font-display); font-size: 17px; color: var(--gray-900); margin-bottom: 4px; }
-.super-price { font-size: 22px; font-weight: 500; color: var(--navy); margin-bottom: 12px; }
-.super-price span { font-size: 13px; font-weight: 300; color: var(--gray-400); }
-.super-items { list-style: none; }
-.super-items li { font-size: 12px; color: var(--gray-700); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
-.check-icon { width: 14px; height: 14px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--green); font-size: 9px; }
-.x-icon { width: 14px; height: 14px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gray-400); font-size: 9px; }
-
-/* ── Step 4: Add-ons ── */
-.addons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.addon-card {
-  background: var(--white);
-  border: 1.5px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  padding: 15px 16px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  transition: border-color var(--transition);
-}
-.addon-card.in-cart { border-color: var(--green); background: #F4FBF7; }
-.addon-icon {
-  width: 40px; height: 40px; border-radius: var(--radius-md);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.addon-icon.blue { background: #E6F1FB; }
-.addon-icon.green { background: var(--green-light); }
-.addon-icon.gold { background: var(--gold-light); }
-.addon-icon.coral { background: #FAECE7; }
-.addon-body { flex: 1; }
-.addon-name { font-size: 13px; font-weight: 500; color: var(--gray-900); margin-bottom: 2px; }
-.addon-desc { font-size: 11px; color: var(--gray-400); margin-bottom: 8px; line-height: 1.4; }
-.addon-footer { display: flex; align-items: center; justify-content: space-between; }
-.addon-price { font-size: 14px; font-weight: 500; color: var(--navy); }
-.addon-qty { display: flex; align-items: center; gap: 8px; }
-.qty-btn {
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid var(--gray-200);
-  background: var(--white);
-  font-size: 15px;
-  color: var(--navy);
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-body);
-  transition: all var(--transition);
-}
-.qty-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-.qty-num { font-size: 14px; font-weight: 500; min-width: 18px; text-align: center; }
-
-.arcade-options { display: flex; gap: 8px; margin-top: 6px; }
-.arcade-opt {
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-sm);
-  padding: 4px 10px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all var(--transition);
-  color: var(--gray-700);
-}
-.arcade-opt.selected { border-color: var(--gold); background: var(--gold-light); color: #633806; font-weight: 500; }
-
-/* ── Step 5: Checkout ── */
-.checkout-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
-.checkout-section {
-  background: var(--white);
-  border: 1px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  margin-bottom: 16px;
-}
-.checkout-section-title { font-family: var(--font-display); font-size: 16px; color: var(--gray-900); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-100); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.form-group { display: flex; flex-direction: column; gap: 5px; }
-.form-group.full { grid-column: 1 / -1; }
-.form-label { font-size: 12px; font-weight: 500; color: var(--gray-700); }
-.form-input {
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-sm);
-  padding: 9px 12px;
-  font-size: 13px;
-  font-family: var(--font-body);
-  color: var(--gray-900);
-  background: var(--white);
-  transition: border-color var(--transition);
-  width: 100%;
-}
-.form-input:focus { outline: none; border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(24,95,165,0.1); }
-
-.order-summary {
-  background: var(--white);
-  border: 1px solid var(--gray-100);
-  border-radius: var(--radius-lg);
-  padding: 20px 20px;
-  position: sticky;
-  top: 80px;
-}
-.order-title { font-family: var(--font-display); font-size: 17px; color: var(--gray-900); margin-bottom: 16px; }
-.order-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; color: var(--gray-700); border-bottom: 1px solid var(--gray-50); }
-.order-row:last-of-type { border-bottom: none; }
-.order-row-name { flex: 1; }
-.order-row-price { font-weight: 500; color: var(--gray-900); }
-.order-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 0; margin-top: 8px; border-top: 2px solid var(--gray-100); }
-.order-total-label { font-size: 14px; font-weight: 500; color: var(--gray-900); }
-.order-total-price { font-family: var(--font-display); font-size: 22px; color: var(--navy); }
-.confirm-btn {
-  width: 100%;
-  background: var(--gold);
-  color: var(--navy-dark);
-  border: none;
-  border-radius: var(--radius-md);
-  padding: 13px;
-  font-size: 14px;
-  font-weight: 500;
-  font-family: var(--font-body);
-  cursor: pointer;
-  margin-top: 14px;
-  transition: background var(--transition);
-}
-.confirm-btn:hover { background: var(--gold-dark); }
-.refund-note { font-size: 11px; color: var(--gray-400); text-align: center; margin-top: 10px; line-height: 1.4; }
-
-/* ── Success ── */
-.success-page {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
-  text-align: center;
-}
-.success-circle {
-  width: 72px; height: 72px;
-  background: var(--green-light);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  margin: 0 auto 20px;
-  color: var(--green);
-}
-.success-title { font-family: var(--font-display); font-size: 28px; color: var(--gray-900); margin-bottom: 8px; }
-.success-sub { font-size: 14px; color: var(--gray-400); max-width: 400px; line-height: 1.6; }
-.success-ref { margin: 20px 0; padding: 14px 24px; background: var(--gray-50); border-radius: var(--radius-md); border: 1px solid var(--gray-100); font-size: 13px; color: var(--gray-700); }
-.success-ref strong { font-size: 18px; font-weight: 500; color: var(--navy); display: block; margin-top: 4px; }
-
-/* ── Utility ── */
-.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; }
-.tag-new { background: var(--green-light); color: var(--green-dark); }
-.divider { height: 1px; background: var(--gray-100); margin: 16px 0; }
-.text-muted { color: var(--gray-400); font-size: 12px; }
-
-@media (max-width: 700px) {
-  .rooms-grid, .super-compare, .addons-grid, .two-col, .checkout-layout { grid-template-columns: 1fr; }
-  .topbar-nav { display: none; }
-  .booking-body { padding: 16px 14px 90px; }
-  .topbar { padding: 0 16px; }
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--gray-50);color:var(--gray-900);font-size:14px;lineheight:1.5;}
+/* Topbar */
+.topbar{background:var(--navy-dark);padding:0 32px;display:flex;align-items:center;justifycontent:space-between;height:56px;position:sticky;top:0;z-index:200;border-bottom:1px solid
+rgba(255,255,255,0.06);}
+.logo-name{font-family:var(--fd);color:#fff;font-size:18px;line-height:1;}
+.logo-tag{font-size:10px;color:var(--gold);letter-spacing:.06em;font-weight:300;}
+.logo-div{width:1px;height:28px;background:rgba(255,255,255,.15);margin:0 10px;}
+.logo-boosur{font-size:11px;color:rgba(255,255,255,.5);font-weight:300;}
+.logo{display:flex;align-items:center;}
+.topbar-nav{display:flex;gap:24px;}
+.topbar-nav a{color:rgba(255,255,255,.55);font-size:13px;text-decoration:none;font-weight:300;}
+.topbar-nav a:hover{color:#fff;}
+.topbar-book{background:var(--gold);color:var(--navy-dark);font-family:var(--fb);font-size:13px;fontweight:500;padding:8px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;}
+.topbar-book:hover{background:var(--gold-dark);}
+/* Steps */
+.step-page{display:none;}
+.step-page.active{display:block;}
+/* Progress header */
+.booking-header{background:var(--navy);padding:20px 32px 24px;color:#fff;}
+.booking-title{font-family:var(--fd);font-size:26px;margin-bottom:2px;}
+.booking-dates{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:18px;font-weight:300;}
+.prog-track{display:flex;align-items:center;}
+.prog-item{display:flex;align-items:center;gap:8px;}
+.prog-circle{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justifycontent:center;font-size:11px;font-weight:500;flex-shrink:0;transition:all var(--t);}
+.prog-circle.done{background:var(--gold);color:var(--navy-dark);}
+.prog-circle.active{background:#fff;color:var(--navy);}
+.prog-circle.inactive{background:rgba(255,255,255,.12);color:rgba(255,255,255,.4);}
+.prog-text{font-size:12px;white-space:nowrap;}
+.prog-text.active{color:#fff;font-weight:500;}
+.prog-text.done{color:var(--gold);}
+.prog-text.inactive{color:rgba(255,255,255,.35);}
+.prog-line{flex:1;height:1px;background:rgba(255,255,255,.15);margin:0 10px;min-width:20px;}
+/* Layout */
+.booking-body{max-width:1040px;margin:0 auto;padding:24px 24px 100px;}
+.two-col{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:start;}
+/* Banners */
+.banner{border-radius:var(--r-md);padding:11px 16px;display:flex;align-items:flexstart;gap:10px;margin-bottom:16px;font-size:13px;line-height:1.4;}
+.banner-green{background:var(--green-light);border:1px solid #97C459;color:var(--green-dark);}
+.banner-blue{background:#E6F1FB;border:1px solid #85B7EB;color:#0C447C;}
+.banner-gold{background:var(--gold-light);border:1px solid #FAC775;color:#633806;}
+.banner-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+/* Section titles */
+.section-label{font-size:11px;font-weight:500;color:var(--gray-400);letter-spacing:.08em;texttransform:uppercase;margin-bottom:12px;}
+.section-title{font-family:var(--fd);font-size:20px;color:var(--gray-900);margin-bottom:4px;}
+.section-sub{font-size:13px;color:var(--gray-400);margin-bottom:18px;font-weight:300;}
+/* Room cards */
+.rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.room-card{background:var(--white);border:1.5px solid var(--gray-100);border-radius:var(--rlg);overflow:hidden;transition:all var(--t);}
+.room-card:hover{border-color:var(--navy-mid);transform:translateY(-1px);box-shadow:var(--sh-sm);}
+.room-card.selected{border-color:var(--navy);border-width:2px;box-shadow:0 0 0 3px
+rgba(12,59,110,.1);}
+.room-thumb{height:110px;display:flex;align-items:center;justify-content:center;position:relative;fontsize:38px;}
+.room-thumb.t1{background:#EBF3FB;} .room-thumb.t2{background:#E8F6F1;} .roomthumb.t3{background:#FEF5E7;} .room-thumb.t4{background:#FAECE7;}
+.avail-dot{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:20px;fontsize:10px;font-weight:500;display:flex;align-items:center;gap:4px;}
+.dot-green{background:#EAF3DE;color:#27500A;} .dot-yellow{background:#FAEEDA;color:#633806;}
+.dot-red{background:#FCEBEB;color:#791F1F;} .dot-sold{background:var(--gray-700);color:var(--gray100);}
+.dot-ind{width:6px;height:6px;border-radius:50%;}
+.dot-green .dot-ind{background:#3B6D11;} .dot-yellow .dot-ind{background:#854F0B;} .dot-red .dotind{background:#A32D2D;} .dot-sold .dot-ind{background:#888780;}
+.room-info{padding:12px 14px 13px;}
+.room-name{font-family:var(--fd);font-size:15px;color:var(--gray-900);margin-bottom:3px;}
+.room-desc{font-size:11px;color:var(--gray-400);margin-bottom:8px;line-height:1.4;font-weight:300;}
+/* inclusions mini-list */
+.room-incl{list-style:none;margin-bottom:10px;display:flex;flex-direction:column;gap:3px;}
+.room-incl li{font-size:11px;color:var(--gray-700);display:flex;align-items:center;gap:5px;}
+.room-incl li::before{content:'✓';color:var(--green);font-size:10px;font-weight:700;flex-shrink:0;}
+.room-footer{display:flex;align-items:center;justify-content:space-between;padding-top:9px;bordertop:1px solid var(--gray-100);gap:6px;}
+.room-price-from{font-size:10px;color:var(--gray-400);}
+.room-price-num{font-size:16px;font-weight:500;color:var(--gray-900);}
+.room-price-super{font-size:10px;color:var(--gray-400);}
+.room-btns{display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
+.room-select-btn{background:var(--navy);color:#fff;border:none;border-radius:var(--r-sm);padding:6px
+13px;font-size:12px;font-weight:500;font-family:var(--fb);cursor:pointer;transition:background var(--
+t);white-space:nowrap;}
+.room-select-btn:hover{background:var(--navy-mid);}
+.room-select-btn.active{background:var(--gold);color:var(--navy-dark);}
+.room-details-btn{background:transparent;color:var(--navy-mid);border:1px solid var(--navymid);border-radius:var(--r-sm);padding:5px 13px;font-size:11px;font-family:var(--
+fb);cursor:pointer;transition:all var(--t);white-space:nowrap;}
+.room-details-btn:hover{background:#E6F1FB;}
+/* Details Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(7,31,60,.55);z-index:500;display:flex;alignitems:center;justify-content:center;padding:20px;}
+.modal-overlay.hidden{display:none;}
+.modal-box{background:var(--white);border-radius:var(--r-lg);max-width:520px;width:100%;maxheight:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.modal-header{background:var(--navy);padding:20px 22px 16px;border-radius:var(--r-lg) var(--r-lg) 0
+0;color:#fff;position:relative;}
+.modal-header-name{font-family:var(--fd);font-size:20px;margin-bottom:2px;}
+.modal-header-sub{font-size:12px;color:rgba(255,255,255,.6);}
+.modalclose{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;alignitems:center;justify-content:center;font-family:var(--fb);}
+.modal-close:hover{background:rgba(255,255,255,.25);}
+.modal-body{padding:20px 22px;}
+.modal-section{margin-bottom:18px;}
+.modal-section-title{font-size:12px;font-weight:500;color:var(--gray-400);letter-spacing:.07em;texttransform:uppercase;margin-bottom:10px;}
+.modal-incl-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.modal-incl-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-700);}
+.modal-incl-item .mi-icon{width:30px;height:30px;border-radius:var(--r-sm);background:var(--greenlight);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.modal-price-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;borderbottom:1px solid var(--gray-50);font-size:13px;}
+.modal-price-row:last-child{border:none;}
+.modal-price-label{color:var(--gray-700);}
+.modal-price-val{font-weight:500;color:var(--gray-900);}
+.modal-footer{padding:14px 22px 18px;border-top:1px solid var(--gray100);display:flex;gap:10px;justify-content:flex-end;}
+.modal-select-btn{background:var(--navy);color:#fff;border:none;border-radius:var(--rsm);padding:10px 22px;font-size:13px;font-weight:500;font-family:var(--fb);cursor:pointer;}
+.modal-select-btn:hover{background:var(--navy-mid);}
+.modal-cancel-btn{background:transparent;border:1px solid var(--gray-200);color:var(--gray700);border-radius:var(--r-sm);padding:10px 18px;font-size:13px;font-family:var(--fb);cursor:pointer;}
+.modal-cancel-btn:hover{background:var(--gray-50);}
+/* Sidebar */
+.sidebar-card{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--rlg);padding:16px 18px;margin-bottom:14px;}
+.sidebar-card-title{font-size:12px;font-weight:500;color:var(--gray-900);marginbottom:12px;display:flex;align-items:center;gap:7px;}
+.incl-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--gray-700);marginbottom:8px;}
+.chk-icon{width:16px;height:16px;color:var(--green);flex-shrink:0;}
+.selected-box{background:#EBF3FB;border:1px solid #85B7EB;border-radius:var(--r-md);padding:13px
+15px;}
+.selected-box-label{font-size:10px;font-weight:500;color:#185FA5;letter-spacing:.07em;texttransform:uppercase;margin-bottom:4px;}
+.selected-box-name{font-family:var(--fd);font-size:15px;color:#042C53;}
+.selected-box-price{font-size:12px;color:#185FA5;margin-top:2px;}
+/* Footer bar */
+.footer-bar{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--
+gray-100);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;zindex:150;box-shadow:0 -2px 16px rgba(0,0,0,.06);}
+.footer-info{font-size:13px;color:var(--gray-400);}
+.footer-info strong{color:var(--gray-900);font-weight:500;}
+.footer-btns{display:flex;gap:10px;align-items:center;}
+.btn-back{background:transparent;border:1px solid var(--gray-200);color:var(--gray-700);fontfamily:var(--fb);font-size:13px;padding:9px 20px;border-radius:var(--r-sm);cursor:pointer;transition:all
+var(--t);}
+.btn-back:hover{background:var(--gray-50);}
+.btn-next{background:var(--navy);color:#fff;border:none;font-family:var(--fb);font-size:13px;fontweight:500;padding:9px 24px;border-radius:var(--r-sm);cursor:pointer;transition:background var(--t);}
+.btn-next:hover{background:var(--navy-mid);}
+.btn-next:disabled{background:var(--gray-200);color:var(--gray-400);cursor:not-allowed;}
+/* Step 2 guests */
+.guest-section{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--rlg);padding:20px 22px;margin-bottom:16px;}
+.guest-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;borderbottom:1px solid var(--gray-50);}
+.guest-row:last-child{border-bottom:none;}
+.guest-label{font-size:14px;color:var(--gray-900);font-weight:500;}
+.guest-label-sub{font-size:12px;color:var(--gray-400);font-weight:300;}
+.guest-counter{display:flex;align-items:center;gap:14px;}
+.counter-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--gray200);background:var(--white);font-size:18px;color:var(--navy);cursor:pointer;display:flex;alignitems:center;justify-content:center;transition:all var(--t);font-family:var(--fb);}
+.counter-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.counter-btn:disabled{color:var(--gray-200);border-color:var(--gray-100);cursor:notallowed;background:var(--white);}
+.counter-num{font-size:18px;font-weight:500;color:var(--gray-900);min-width:24px;text-align:center;}
+.capacity-bar{margin-top:16px;}
+.capacity-label{font-size:12px;color:var(--gray-400);margin-bottom:6px;display:flex;justifycontent:space-between;}
+.capacity-track{height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden;}
+.capacity-fill{height:100%;border-radius:3px;background:var(--green);transition:width var(--
+t),background var(--t);}
+.raffle-card{background:linear-gradient(135deg,#FEF5E7 0%,#FAEEDA 100%);border:1px solid
+#FAC775;border-radius:var(--r-lg);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;}
+.raffle-icon{font-size:28px;flex-shrink:0;}
+.raffle-title{font-family:var(--fd);font-size:16px;color:#633806;margin-bottom:3px;}
+.raffle-sub{font-size:12px;color:#854F0B;line-height:1.4;}
+/* Step 3 supersize */
+.super-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.super-card{background:var(--white);border:1.5px solid var(--gray-100);border-radius:var(--rlg);padding:18px 20px;cursor:pointer;transition:all var(--t);position:relative;}
+.super-card:hover{border-color:var(--navy-mid);}
+.super-card.selected{border-color:var(--gold);border-width:2px;box-shadow:0 0 0 3px
+rgba(239,159,39,.12);}
+.super-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--
+gold);color:var(--navy-dark);font-size:10px;font-weight:500;padding:3px 12px;border-radius:20px;whitespace:nowrap;}
+.super-name{font-family:var(--fd);font-size:17px;color:var(--gray-900);margin-bottom:4px;}
+.super-price{font-size:22px;font-weight:500;color:var(--navy);margin-bottom:12px;}
+.super-price span{font-size:13px;font-weight:300;color:var(--gray-400);}
+.super-items{list-style:none;}
+.super-items li{font-size:12px;color:var(--gray-700);padding:4px 0;display:flex;alignitems:center;gap:8px;}
+.chk-sm{width:14px;height:14px;background:var(--green-light);border-radius:50%;display:flex;alignitems:center;justify-content:center;flex-shrink:0;color:var(--green);font-size:9px;}
+.x-sm{width:14px;height:14px;background:var(--gray-100);border-radius:50%;display:flex;alignitems:center;justify-content:center;flex-shrink:0;color:var(--gray-400);font-size:9px;}
+/* Step 4 addons */
+.addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.addon-card{background:var(--white);border:1.5px solid var(--gray-100);border-radius:var(--rlg);padding:16px 17px;transition:border-color var(--t);}
+.addon-card.in-cart{border-color:var(--green);background:#F4FBF7;}
+.addon-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.addon-icon{width:38px;height:38px;border-radius:var(--r-md);display:flex;align-items:center;justifycontent:center;font-size:17px;flex-shrink:0;}
+.addon-icon.blue{background:#E6F1FB;} .addon-icon.green{background:var(--green-light);} .addonicon.gold{background:var(--gold-light);} .addon-icon.coral{background:#FAECE7;}
+.addon-name{font-size:13px;font-weight:500;color:var(--gray-900);}
+.addon-desc{font-size:11px;color:var(--gray-400);margin-bottom:10px;line-height:1.4;}
+.night-section{margin-bottom:10px;}
+.night-label{font-size:11px;font-weight:500;color:var(--navy);margin-bottom:6px;padding:4px
+8px;background:#E6F1FB;border-radius:4px;display:inline-block;}
+.night-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;}
+.person-row{display:flex;align-items:center;justify-content:space-between;}
+.person-label{font-size:12px;color:var(--gray-700);}
+.mini-counter{display:flex;align-items:center;gap:7px;}
+.mini-btn{width:24px;height:24px;border-radius:50%;border:1px solid var(--gray-200);background:var(--
+white);font-size:14px;color:var(--navy);cursor:pointer;display:flex;align-items:center;justifycontent:center;font-family:var(--fb);transition:all var(--t);}
+.mini-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.mini-num{font-size:13px;font-weight:500;min-width:16px;text-align:center;}
+.night-subtotal{font-size:11px;color:var(--gray-400);margin-top:3px;text-align:right;}
+.opt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.opt-tab{border:1px solid var(--gray-200);border-radius:var(--r-sm);padding:4px 11px;fontsize:12px;cursor:pointer;transition:all var(--t);color:var(--gray-700);background:var(--white);}
+.opt-tab.selected{border-color:var(--gold);background:var(--gold-light);color:#633806;font-weight:500;}
+.opt-tab.sel-blue{border-color:var(--navy-mid);background:#E6F1FB;color:var(--navy);font-weight:500;}
+.addon-total-row{display:flex;justify-content:space-between;align-items:center;paddingtop:10px;border-top:1px solid var(--gray-100);margin-top:8px;}
+.addon-total-label{font-size:12px;color:var(--gray-400);}
+.addon-total-val{font-size:14px;font-weight:500;color:var(--navy);}
+/* daypass person rows */
+.dp-person-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;borderbottom:1px solid var(--gray-50);}
+.dp-person-row:last-child{border:none;}
+.dp-person-info{font-size:12px;color:var(--gray-700);}
+.dp-person-price{font-size:11px;color:var(--gray-400);}
+/* Checkout */
+.checkout-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;}
+.checkout-section{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--rlg);padding:20px 22px;margin-bottom:16px;}
+.checkout-section-title{font-family:var(--fd);font-size:16px;color:var(--gray-900);marginbottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:12px;font-weight:500;color:var(--gray-700);}
+.form-input{border:1px solid var(--gray-200);border-radius:var(--r-sm);padding:9px 12px;fontsize:13px;font-family:var(--fb);color:var(--gray-900);background:var(--white);transition:border-color
+var(--t);width:100%;}
+.form-input:focus{outline:none;border-color:var(--navy-mid);box-shadow:0 0 0 3px rgba(24,95,165,.1);}
+.order-summary{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--rlg);padding:20px;position:sticky;top:80px;}
+.order-title{font-family:var(--fd);font-size:17px;color:var(--gray-900);margin-bottom:16px;}
+.order-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;fontsize:13px;color:var(--gray-700);border-bottom:1px solid var(--gray-50);}
+.order-row-name{flex:1;}
+.order-row-price{font-weight:500;color:var(--gray-900);}
+.order-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;margintop:8px;border-top:2px solid var(--gray-100);}
+.order-total-label{font-size:14px;font-weight:500;color:var(--gray-900);}
+.order-total-price{font-family:var(--fd);font-size:22px;color:var(--navy);}
+.confirm-btn{width:100%;background:var(--gold);color:var(--navy-dark);border:none;border-radius:var(-
+-r-md);padding:13px;font-size:14px;font-weight:500;font-family:var(--fb);cursor:pointer;margintop:14px;transition:background var(--t);}
+.confirm-btn:hover{background:var(--gold-dark);}
+.refund-note{font-size:11px;color:var(--gray-400);text-align:center;margin-top:10px;line-height:1.4;}
+/* Success */
+.success-page{min-height:60vh;display:flex;flex-direction:column;align-items:center;justifycontent:center;padding:48px 24px;text-align:center;}
+.success-circle{width:72px;height:72px;background:var(--green-light);borderradius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto
+20px;color:var(--green);}
+.success-title{font-family:var(--fd);font-size:28px;color:var(--gray-900);margin-bottom:8px;}
+.success-sub{font-size:14px;color:var(--gray-400);max-width:400px;line-height:1.6;}
+.success-ref{margin:20px 0;padding:14px 24px;background:var(--gray-50);border-radius:var(--rmd);border:1px solid var(--gray-100);font-size:13px;color:var(--gray-700);}
+.success-ref strong{font-size:18px;font-weight:500;color:var(--navy);display:block;margin-top:4px;}
+/* Utility */
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:500;}
+.tag-new{background:var(--green-light);color:var(--green-dark);}
+.divider{height:1px;background:var(--gray-100);margin:14px 0;}
+.text-muted{color:var(--gray-400);font-size:12px;}
+@media(max-width:700px){
+ .rooms-grid,.super-compare,.addons-grid,.two-col,.checkout-layout,.modal-incl-grid,.night-grid{gridtemplate-columns:1fr;}
+ .topbar-nav{display:none;}
+ .booking-body{padding:16px 14px 90px;}
+ .topbar{padding:0 16px;}
 }
 </style>
 </head>
 <body>
-
-<!-- ── Topbar ── -->
+<!-- ══ TOPBAR ══ -->
 <nav class="topbar">
-  <div class="logo">
-    <div>
-      <div class="logo-name">Kartrite</div>
-      <div class="logo-tag">Resort &amp; Indoor Waterpark</div>
-    </div>
-    <div class="logo-divider"></div>
-    <div class="logo-boosur">Catered by Boosur</div>
-  </div>
-  <div class="topbar-nav">
-    <a href="#">Home</a>
-    <a href="#">Rooms</a>
-    <a href="#">Meals</a>
-    <a href="#">Extras</a>
-    <a href="#">FAQ</a>
-    <a href="#">Contact</a>
-  </div>
-  <button class="topbar-book">Book your stay</button>
+ <div class="logo">
+ <div><div class="logo-name">Kartrite</div><div class="logo-tag">Resort &amp; Indoor
+Waterpark</div></div>
+ <div class="logo-div"></div>
+ <div class="logo-boosur">Catered by Boosur</div>
+ </div>
+ <div class="topbar-nav">
+ <a href="#">Home</a><a href="#">Rooms</a><a href="#">Meals</a><a href="#">Extras</a><a
+href="#">FAQ</a><a href="#">Contact</a>
+ </div>
+ <button class="topbar-book">Book your stay</button>
 </nav>
-
-<!-- ════════════════════════════
-     STEP 1 — SELECT ROOM
-════════════════════════════ -->
+<!-- ══ ROOM DETAILS MODAL ══ -->
+<div class="modal-overlay hidden" id="details-modal" onclick="closeModal(event)">
+ <div class="modal-box" id="modal-box">
+ <div class="modal-header">
+ <div class="modal-header-name" id="modal-room-name">Room Name</div>
+ <div class="modal-header-sub" id="modal-room-sub">Sleeps X · X waterpark tickets</div>
+ <button class="modal-close" onclick="closeModalDirect()">✕</button>
+ </div>
+ <div class="modal-body">
+ <div class="modal-section">
+ <div class="modal-section-title">What's included</div>
+ <div class="modal-incl-grid" id="modal-incl-grid"><!-- filled by JS --></div>
+ </div>
+ <div class="modal-section">
+ <div class="modal-section-title">Pricing</div>
+ <div class="modal-price-row"><span class="modal-price-label">Base package</span><span
+class="modal-price-val" id="modal-base-price">$0</span></div>
+ <div class="modal-price-row" id="modal-super-row"><span class="modal-price-label">Supersize
+package</span><span class="modal-price-val" id="modal-super-price">$0</span></div>
+ <div class="modal-price-row"><span class="modal-price-label">Occupancy</span><span
+class="modal-price-val" id="modal-sleeps">Sleeps X</span></div>
+ </div>
+ <div class="modal-section">
+ <div class="modal-section-title">Supersize adds</div>
+ <div style="font-size:13px;color:var(--gray-700);line-height:1.7;" id="modal-super-adds">
+ Supper for all guests (2 nights) · +2 extra waterpark tickets · Additional $100 arcade card · Snack
+box
+ </div>
+ </div>
+ </div>
+ <div class="modal-footer">
+ <button class="modal-cancel-btn" onclick="closeModalDirect()">Close</button>
+ <button class="modal-select-btn" id="modal-select-btn" onclick="selectFromModal()">Select this
+room</button>
+ </div>
+ </div>
+</div>
+<!-- ══════════════════════════════
+ STEP 1 — SELECT ROOM
+══════════════════════════════ -->
 <div class="step-page active" id="step1">
-  <div class="booking-header">
-    <div class="booking-title">Book your Chol Hamoed stay</div>
-    <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights &nbsp;·&nbsp; Chol Hamoed Succos</div>
-    <div class="progress-track">
-      <div class="prog-item"><div class="prog-circle active">1</div><div class="prog-text active">Select room</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">2</div><div class="prog-text inactive">Guests</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">3</div><div class="prog-text inactive">Supersize</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">4</div><div class="prog-text inactive">Add-ons</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text inactive">Checkout</div></div>
-    </div>
-  </div>
-
-  <div class="booking-body">
-    <div class="banner banner-green">
-      <span class="banner-icon">✓</span>
-      <div><strong>Every room includes:</strong> 2 nights accommodation · waterpark tickets for all · breakfast · $100 arcade card</div>
-    </div>
-    <div class="banner banner-blue" style="margin-bottom:20px;">
-      <span class="banner-icon">ℹ</span>
-      <div>All rooms are event inventory. Guest count must not exceed room capacity. Refunds available up to 7 days before the event.</div>
-    </div>
-
-    <div class="two-col">
-      <div>
-        <div class="section-label">Step 1 of 5</div>
-        <div class="section-title">Choose your room</div>
-        <div class="section-sub">Select a room type to continue your booking.</div>
-
-        <div class="rooms-grid">
-
-          <div class="room-card selected" id="rc-1" onclick="selectRoom(1,'Two Queen Room',1199,1799,6,4)">
-            <div class="room-thumb t1">🛏️
-              <div class="avail-dot dot-green"><span class="dot-indicator"></span> Available</div>
-            </div>
-            <div class="room-info">
-              <div class="room-name">Two Queen Room</div>
-              <div class="room-desc">Two queen beds in a spacious layout. Perfect for families up to 6.</div>
-              <div class="room-pills"><span class="pill">Sleeps 6</span><span class="pill">4 waterpark tickets</span></div>
-              <div class="room-footer">
-                <div>
-                  <div class="room-price-from">from</div>
-                  <div class="room-price-num">$1,199</div>
-                  <div class="room-price-super">Supersize: $1,799</div>
-                </div>
-                <button class="room-select-btn active" id="rbtn-1">Selected</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="room-card" id="rc-2" onclick="selectRoom(2,'King + Bunk Room',1499,2199,8,6)">
-            <div class="room-thumb t2">🛏️
-              <div class="avail-dot dot-yellow"><span class="dot-indicator"></span> Low availability</div>
-            </div>
-            <div class="room-info">
-              <div class="room-name">King + Bunk Room</div>
-              <div class="room-desc">King bed with a separate bunk room. Great for families with kids.</div>
-              <div class="room-pills"><span class="pill">Sleeps 8</span><span class="pill">6 waterpark tickets</span></div>
-              <div class="room-footer">
-                <div>
-                  <div class="room-price-from">from</div>
-                  <div class="room-price-num">$1,499</div>
-                  <div class="room-price-super">Supersize: $2,199</div>
-                </div>
-                <button class="room-select-btn" id="rbtn-2">Select</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="room-card" id="rc-3" onclick="selectRoom(3,'Two Bedroom Suite',1799,2499,8,6)">
-            <div class="room-thumb t3">🏨
-              <div class="avail-dot dot-green"><span class="dot-indicator"></span> Available</div>
-            </div>
-            <div class="room-info">
-              <div class="room-name">Two Bedroom Suite</div>
-              <div class="room-desc">Two full bedrooms with a generous living area. Ideal for larger families.</div>
-              <div class="room-pills"><span class="pill">Sleeps 8</span><span class="pill">6 waterpark tickets</span></div>
-              <div class="room-footer">
-                <div>
-                  <div class="room-price-from">from</div>
-                  <div class="room-price-num">$1,799</div>
-                  <div class="room-price-super">Supersize: $2,499</div>
-                </div>
-                <button class="room-select-btn" id="rbtn-3">Select</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="room-card" id="rc-4" onclick="selectRoom(4,'Three Bedroom Suite',2699,0,12,6)">
-            <div class="room-thumb t4">🏡
-              <div class="avail-dot dot-red"><span class="dot-indicator"></span> Almost full</div>
-            </div>
-            <div class="room-info">
-              <div class="room-name">Three Bedroom Suite</div>
-              <div class="room-desc">Our largest suite — three bedrooms, ideal for big families and groups.</div>
-              <div class="room-pills"><span class="pill">Sleeps 12</span><span class="pill">6 waterpark tickets</span></div>
-              <div class="room-footer">
-                <div>
-                  <div class="room-price-from">from</div>
-                  <div class="room-price-num">$2,699</div>
-                  <div class="room-price-super" style="color:#A32D2D;">No Supersize available</div>
-                </div>
-                <button class="room-select-btn" id="rbtn-4">Select</button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div>
-        <div class="sidebar-card">
-          <div class="sidebar-card-title">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            What's in every room
-          </div>
-          <div class="incl-row"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>2 nights accommodation</div>
-          <div class="incl-row"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Waterpark tickets for all guests</div>
-          <div class="incl-row"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Breakfast included</div>
-          <div class="incl-row"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>$100 arcade card</div>
-          <div class="divider"></div>
-          <div class="text-muted">Supersize adds supper (2 nights), extra tickets, additional $100 arcade card + snack box.</div>
-        </div>
-
-        <div class="selected-box">
-          <div class="selected-box-label">Selected</div>
-          <div class="selected-box-name" id="sel-name">Two Queen Room</div>
-          <div class="selected-box-price" id="sel-price">from $1,199</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-info"><strong id="footer-room">Two Queen Room</strong> &nbsp;·&nbsp; from $1,199</div>
-    <div class="footer-btns">
-      <button class="btn-back" onclick="window.location='#'">← Back</button>
-      <button class="btn-next" onclick="goTo(2)">Next: enter guests →</button>
-    </div>
-  </div>
+ <div class="booking-header">
+ <div class="booking-title">Book your Chol Hamoed stay</div>
+ <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights · Chol Hamoed
+Succos</div>
+ <div class="prog-track">
+ <div class="prog-item"><div class="prog-circle active">1</div><div class="prog-text active">Select
+room</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">2</div><div class="prog-text
+inactive">Guests</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">3</div><div class="prog-text
+inactive">Supersize</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">4</div><div class="prog-text inactive">Addons</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text
+inactive">Checkout</div></div>
+ </div>
 </div>
-
-
-<!-- ════════════════════════════
-     STEP 2 — ENTER GUESTS
-════════════════════════════ -->
+ <div class="booking-body">
+ <div class="banner banner-green">
+ <span class="banner-icon">✓</span>
+ <div><strong>Every room includes:</strong> 2 nights · waterpark tickets for all · breakfast for all
+guests · $100 arcade card</div>
+ </div>
+ <div class="banner banner-blue" style="margin-bottom:20px;">
+ <span class="banner-icon">ℹ</span>
+ <div>All rooms are event inventory. Guest count must not exceed room capacity. Refunds up to 7
+days before the event.</div>
+ </div>
+ <div class="two-col">
+ <div>
+ <div class="section-label">Step 1 of 5</div>
+ <div class="section-title">Choose your room</div>
+ <div class="section-sub">Click Details to see full inclusions, or select a room to continue.</div>
+ <div class="rooms-grid">
+ <!-- Card 1 -->
+ <div class="room-card selected" id="rc-1">
+ <div class="room-thumb t1"> <div class="avail-dot dot-green"><span class="dotind"></span>Available</div></div>
+ <div class="room-info">
+ <div class="room-name">Two Queen Room</div>
+ <div class="room-desc">Two queen beds. Perfect for families up to 6.</div>
+ <ul class="room-incl">
+ <li>Sleeps 6</li>
+ <li>4 waterpark tickets</li>
+ <li>Breakfast for 6 (2 nights)</li>
+ <li>$100 arcade card</li>
+ </ul>
+ <div class="room-footer">
+ <div>
+ <div class="room-price-from">from</div>
+ <div class="room-price-num">$1,199</div>
+ <div class="room-price-super">Supersize: $1,799</div>
+ </div>
+ <div class="room-btns">
+ <button class="room-select-btn active" id="rbtn-1"
+onclick="selectRoom(1)">Selected</button>
+ <button class="room-details-btn" onclick="openModal(1)">Details</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ <!-- Card 2 -->
+ <div class="room-card" id="rc-2">
+ <div class="room-thumb t2"> <div class="avail-dot dot-yellow"><span class="dotind"></span>Low availability</div></div>
+ <div class="room-info">
+ <div class="room-name">King + Bunk Room</div>
+ <div class="room-desc">King bed with separate bunk room. Great for families with kids.</div>
+ <ul class="room-incl">
+ <li>Sleeps 8</li>
+ <li>6 waterpark tickets</li>
+ <li>Breakfast for 8 (2 nights)</li>
+ <li>$100 arcade card</li>
+ </ul>
+ <div class="room-footer">
+ <div>
+ <div class="room-price-from">from</div>
+ <div class="room-price-num">$1,499</div>
+ <div class="room-price-super">Supersize: $2,199</div>
+ </div>
+ <div class="room-btns">
+ <button class="room-select-btn" id="rbtn-2" onclick="selectRoom(2)">Select</button>
+ <button class="room-details-btn" onclick="openModal(2)">Details</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ <!-- Card 3 -->
+ <div class="room-card" id="rc-3">
+ <div class="room-thumb t3">�<div class="avail-dot dot-green"><span class="dotind"></span>Available</div></div>
+ <div class="room-info">
+ <div class="room-name">Two Bedroom Suite</div>
+ <div class="room-desc">Two full bedrooms with living area. Ideal for larger families.</div>
+ <ul class="room-incl">
+ <li>Sleeps 8</li>
+ <li>6 waterpark tickets</li>
+ <li>Breakfast for 8 (2 nights)</li>
+ <li>$100 arcade card</li>
+ </ul>
+ <div class="room-footer">
+ <div>
+ <div class="room-price-from">from</div>
+ <div class="room-price-num">$1,799</div>
+ <div class="room-price-super">Supersize: $2,499</div>
+ </div>
+ <div class="room-btns">
+ <button class="room-select-btn" id="rbtn-3" onclick="selectRoom(3)">Select</button>
+ <button class="room-details-btn" onclick="openModal(3)">Details</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ <!-- Card 4 -->
+ <div class="room-card" id="rc-4">
+ <div class="room-thumb t4">�<div class="avail-dot dot-red"><span class="dotind"></span>Almost full</div></div>
+ <div class="room-info">
+ <div class="room-name">Three Bedroom Suite</div>
+ <div class="room-desc">Our largest suite — three bedrooms for big families and groups.</div>
+ <ul class="room-incl">
+ <li>Sleeps 12</li>
+ <li>6 waterpark tickets</li>
+ <li>Breakfast for 12 (2 nights)</li>
+ <li>$100 arcade card</li>
+ </ul>
+ <div class="room-footer">
+ <div>
+ <div class="room-price-from">from</div>
+ <div class="room-price-num">$2,699</div>
+ <div class="room-price-super" style="color:#A32D2D;">No Supersize</div>
+ </div>
+ <div class="room-btns">
+ <button class="room-select-btn" id="rbtn-4" onclick="selectRoom(4)">Select</button>
+ <button class="room-details-btn" onclick="openModal(4)">Details</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div>
+ <div class="sidebar-card">
+ <div class="sidebar-card-title">
+ <svg class="chk-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokelinecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+ In every room
+ </div>
+ <div class="incl-row"><svg class="chk-icon" fill="none" stroke="currentColor" viewBox="0 0 24
+24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19
+7"/></svg>2 nights accommodation</div>
+ <div class="incl-row"><svg class="chk-icon" fill="none" stroke="currentColor" viewBox="0 0 24
+24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19
+7"/></svg>Waterpark tickets for all</div>
+ <div class="incl-row"><svg class="chk-icon" fill="none" stroke="currentColor" viewBox="0 0 24
+24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19
+7"/></svg>Breakfast for all guests</div>
+ <div class="incl-row"><svg class="chk-icon" fill="none" stroke="currentColor" viewBox="0 0 24
+24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19
+7"/></svg>$100 arcade card</div>
+ <div class="divider"></div>
+ <div class="text-muted">Supersize adds supper (2 nights), extra tickets, +$100 arcade &amp; snack
+box.</div>
+ </div>
+ <div class="selected-box">
+ <div class="selected-box-label">Selected</div>
+ <div class="selected-box-name" id="sel-name">Two Queen Room</div>
+ <div class="selected-box-price" id="sel-price">from $1,199</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bar">
+ <div class="footer-info"><strong id="footer-room">Two Queen Room</strong> &nbsp;·&nbsp; from
+$1,199</div>
+ <div class="footer-btns">
+ <button class="btn-back">← Back</button>
+ <button class="btn-next" onclick="goTo(2)">Next: enter guests →</button>
+ </div>
+ </div>
+</div>
+<!-- ══════════════════════════════
+ STEP 2 — GUESTS
+══════════════════════════════ -->
 <div class="step-page" id="step2">
-  <div class="booking-header">
-    <div class="booking-title">Who's coming?</div>
-    <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
-    <div class="progress-track">
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room selected</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle active">2</div><div class="prog-text active">Guests</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">3</div><div class="prog-text inactive">Supersize</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">4</div><div class="prog-text inactive">Add-ons</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text inactive">Checkout</div></div>
-    </div>
-  </div>
-
-  <div class="booking-body">
-    <div class="two-col">
-      <div>
-        <div class="section-label">Step 2 of 5</div>
-        <div class="section-title">Enter guest count</div>
-        <div class="section-sub">Maximum capacity: <span id="capacity-label">6 guests</span>. Guest count determines your package pricing.</div>
-
-        <div class="guest-section">
-          <div class="guest-row">
-            <div>
-              <div class="guest-label">Adults</div>
-              <div class="guest-label-sub">Age 12 and over</div>
-            </div>
-            <div class="guest-counter">
-              <button class="counter-btn" id="adult-minus" onclick="changeGuest('adult',-1)">−</button>
-              <span class="counter-num" id="adult-count">2</span>
-              <button class="counter-btn" id="adult-plus" onclick="changeGuest('adult',1)">+</button>
-            </div>
-          </div>
-          <div class="guest-row">
-            <div>
-              <div class="guest-label">Children</div>
-              <div class="guest-label-sub">Under age 12</div>
-            </div>
-            <div class="guest-counter">
-              <button class="counter-btn" id="child-minus" onclick="changeGuest('child',-1)">−</button>
-              <span class="counter-num" id="child-count">2</span>
-              <button class="counter-btn" id="child-plus" onclick="changeGuest('child',1)">+</button>
-            </div>
-          </div>
-
-          <div class="capacity-bar">
-            <div class="capacity-label">
-              <span>Room capacity</span>
-              <span id="cap-fraction">4 / 6 guests</span>
-            </div>
-            <div class="capacity-track">
-              <div class="capacity-fill" id="cap-fill" style="width:66%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="raffle-card">
-          <div class="raffle-icon">🎁</div>
-          <div>
-            <div class="raffle-title">You're entered in our raffle!</div>
-            <div class="raffle-sub">Every booking is automatically entered to win a BBQ grill + kids toy bundle. Winner announced after the event.</div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="sidebar-card">
-          <div class="sidebar-card-title">Your booking so far</div>
-          <div class="order-row"><span class="order-row-name" id="s2-room">Two Queen Room</span><span class="order-row-price" id="s2-price">$1,199</span></div>
-          <div class="order-row"><span class="order-row-name">Breakfast</span><span class="order-row-price" style="color:var(--green);">Included</span></div>
-          <div class="order-row"><span class="order-row-name">Waterpark tickets</span><span class="order-row-price" style="color:var(--green);">Included</span></div>
-          <div class="order-row"><span class="order-row-name">$100 arcade card</span><span class="order-row-price" style="color:var(--green);">Included</span></div>
-          <div class="order-row" style="border:none;"><span class="order-row-name">Supper</span><span class="order-row-price" style="color:var(--gray-400);">Not included</span></div>
-          <div class="divider"></div>
-          <div class="text-muted" id="s2-guests">4 guests · 2 adults, 2 children</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-info">Step 2 of 5 &nbsp;·&nbsp; <strong id="footer-guests">4 guests</strong></div>
-    <div class="footer-btns">
-      <button class="btn-back" onclick="goTo(1)">← Back</button>
-      <button class="btn-next" onclick="goTo(3)">Next: supersize →</button>
-    </div>
-  </div>
+ <div class="booking-header">
+ <div class="booking-title">Who's coming?</div>
+ <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
+ <div class="prog-track">
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room
+selected</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle active">2</div><div class="prog-text
+active">Guests</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">3</div><div class="prog-text
+inactive">Supersize</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">4</div><div class="prog-text inactive">Addons</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text
+inactive">Checkout</div></div>
+ </div>
+ </div>
+ <div class="booking-body">
+ <div class="two-col">
+ <div>
+ <div class="section-label">Step 2 of 5</div>
+ <div class="section-title">Enter guest count</div>
+ <div class="section-sub">Max capacity: <span id="capacity-label">6 guests</span>. Count affects
+meal &amp; ticket pricing.</div>
+ <div class="guest-section">
+ <div class="guest-row">
+ <div><div class="guest-label">Adults</div><div class="guest-label-sub">Age 12 and
+over</div></div>
+ <div class="guest-counter">
+ <button class="counter-btn" id="adult-minus" onclick="changeGuest('adult',-1)">−</button>
+ <span class="counter-num" id="adult-count">2</span>
+ <button class="counter-btn" id="adult-plus" onclick="changeGuest('adult',1)">+</button>
+ </div>
+ </div>
+ <div class="guest-row">
+ <div><div class="guest-label">Children</div><div class="guest-label-sub">Under age
+12</div></div>
+ <div class="guest-counter">
+ <button class="counter-btn" id="child-minus" onclick="changeGuest('child',-1)">−</button>
+ <span class="counter-num" id="child-count">2</span>
+ <button class="counter-btn" id="child-plus" onclick="changeGuest('child',1)">+</button>
+ </div>
+ </div>
+ <div class="capacity-bar">
+ <div class="capacity-label"><span>Room capacity</span><span id="cap-fraction">4 / 6
+guests</span></div>
+ <div class="capacity-track"><div class="capacity-fill" id="cap-fill"
+style="width:66%;"></div></div>
+ </div>
+ </div>
+ <div class="raffle-card">
+ <div class="raffle-icon">�</div>
+ <div>
+ <div class="raffle-title">You're entered in our raffle!</div>
+ <div class="raffle-sub">Every booking is automatically entered to win a BBQ grill + kids toy
+bundle. Winner announced after Yom Tov.</div>
+ </div>
+ </div>
+ </div>
+ <div>
+ <div class="sidebar-card">
+ <div class="sidebar-card-title">Your booking so far</div>
+ <div class="order-row"><span class="order-row-name" id="s2-room">Two Queen
+Room</span><span class="order-row-price" id="s2-price">$1,199</span></div>
+ <div class="order-row"><span class="order-row-name">Breakfast (all guests)</span><span
+class="order-row-price" style="color:var(--green);">Included</span></div>
+ <div class="order-row"><span class="order-row-name">Waterpark tickets</span><span
+class="order-row-price" style="color:var(--green);">Included</span></div>
+ <div class="order-row"><span class="order-row-name">$100 arcade card</span><span
+class="order-row-price" style="color:var(--green);">Included</span></div>
+ <div class="order-row" style="border:none;"><span class="order-rowname">Supper</span><span class="order-row-price" style="color:var(--gray-400);">Not
+included</span></div>
+ <div class="divider"></div>
+ <div class="text-muted" id="s2-guests">4 guests · 2 adults, 2 children</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bar">
+ <div class="footer-info">Step 2 of 5 &nbsp;·&nbsp; <strong id="footer-guests">4
+guests</strong></div>
+ <div class="footer-btns">
+ <button class="btn-back" onclick="goTo(1)">← Back</button>
+ <button class="btn-next" onclick="goTo(3)">Next: supersize →</button>
+ </div>
+ </div>
 </div>
-
-
-<!-- ════════════════════════════
-     STEP 3 — SUPERSIZE
-════════════════════════════ -->
+<!-- ══════════════════════════════
+ STEP 3 — SUPERSIZE
+══════════════════════════════ -->
 <div class="step-page" id="step3">
-  <div class="booking-header">
-    <div class="booking-title">Upgrade your package?</div>
-    <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
-    <div class="progress-track">
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room selected</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Guests</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle active">3</div><div class="prog-text active">Supersize</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">4</div><div class="prog-text inactive">Add-ons</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text inactive">Checkout</div></div>
-    </div>
-  </div>
-
-  <div class="booking-body">
-    <div class="section-label">Step 3 of 5</div>
-    <div class="section-title">Base or Supersize?</div>
-    <div class="section-sub">Supersize adds supper for 2 nights, extra tickets, more arcade credit and a snack box.</div>
-
-    <div id="supersize-note" class="banner banner-gold" style="margin-bottom:20px;">
-      <span class="banner-icon">⚡</span>
-      <div id="super-note-text">Three Bedroom Suite does not include a Supersize option.</div>
-    </div>
-
-    <div class="super-compare">
-      <div class="super-card selected" id="super-base" onclick="selectSuper('base')">
-        <div class="super-name">Base Package</div>
-        <div class="super-price" id="base-price-display">$1,199 <span>total</span></div>
-        <ul class="super-items">
-          <li><span class="check-icon">✓</span>2 nights accommodation</li>
-          <li><span class="check-icon">✓</span>Waterpark tickets</li>
-          <li><span class="check-icon">✓</span>Breakfast (2 nights)</li>
-          <li><span class="check-icon">✓</span>$100 arcade card</li>
-          <li><span class="x-icon">–</span>Supper not included</li>
-          <li><span class="x-icon">–</span>No snack box</li>
-        </ul>
-      </div>
-
-      <div class="super-card" id="super-up" onclick="selectSuper('super')">
-        <div class="super-badge">🌟 Most popular</div>
-        <div class="super-name">Supersize</div>
-        <div class="super-price" id="super-price-display">$1,799 <span>total</span></div>
-        <ul class="super-items">
-          <li><span class="check-icon">✓</span>Everything in base</li>
-          <li><span class="check-icon">✓</span>Supper for all guests (2 nights)</li>
-          <li><span class="check-icon">✓</span>+2 extra waterpark tickets</li>
-          <li><span class="check-icon">✓</span>+$100 additional arcade card</li>
-          <li><span class="check-icon">✓</span>Snack box included</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="sidebar-card" style="max-width:500px;">
-      <div class="sidebar-card-title">Supper pricing (if not Supersizing)</div>
-      <div class="order-row"><span class="order-row-name">Adult supper — per person, per night</span><span class="order-row-price">$28</span></div>
-      <div class="order-row" style="border:none;"><span class="order-row-name">Child supper — per person, per night</span><span class="order-row-price">$18</span></div>
-      <div class="divider"></div>
-      <div class="text-muted">You can add supper on the next page as an add-on if you choose the base package.</div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-info">Step 3 of 5 &nbsp;·&nbsp; <strong id="footer-super">Base Package selected</strong></div>
-    <div class="footer-btns">
-      <button class="btn-back" onclick="goTo(2)">← Back</button>
-      <button class="btn-next" onclick="goTo(4)">Next: add-ons →</button>
-    </div>
-  </div>
+ <div class="booking-header">
+ <div class="booking-title">Upgrade your package?</div>
+ <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
+ <div class="prog-track">
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room
+selected</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text
+done">Guests</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle active">3</div><div class="prog-text
+active">Supersize</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">4</div><div class="prog-text inactive">Addons</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text
+inactive">Checkout</div></div>
+ </div>
+ </div>
+ <div class="booking-body">
+ <div class="section-label">Step 3 of 5</div>
+ <div class="section-title">Base or Supersize?</div>
+ <div class="section-sub">Supersize adds supper for all guests (both nights), extra tickets, more arcade
+credit and a snack box.</div>
+ <div id="no-super-banner" class="banner banner-gold" style="margin-bottom:20px;display:none;">
+ <span class="banner-icon">�</span>
+ <div>The Three Bedroom Suite does not have a Supersize option. You can add supper individually on
+the next step.</div>
+ </div>
+ <div class="super-compare">
+ <div class="super-card selected" id="super-base" onclick="selectSuper('base')">
+ <div class="super-name">Base Package</div>
+ <div class="super-price" id="base-price-display">$1,199 <span>total</span></div>
+ <ul class="super-items">
+ <li><span class="chk-sm">✓</span>2 nights accommodation</li>
+ <li><span class="chk-sm">✓</span>Waterpark tickets</li>
+ <li><span class="chk-sm">✓</span>Breakfast (2 nights)</li>
+ <li><span class="chk-sm">✓</span>$100 arcade card</li>
+ <li><span class="x-sm">–</span>Supper not included</li>
+ <li><span class="x-sm">–</span>No snack box</li>
+ </ul>
+ </div>
+ <div class="super-card" id="super-up" onclick="selectSuper('super')">
+ <div class="super-badge">�Most popular</div>
+ <div class="super-name">Supersize</div>
+ <div class="super-price" id="super-price-display">$1,799 <span>total</span></div>
+ <ul class="super-items">
+ <li><span class="chk-sm">✓</span>Everything in base</li>
+ <li><span class="chk-sm">✓</span>Supper for all guests (2 nights)</li>
+ <li><span class="chk-sm">✓</span>+2 extra waterpark tickets</li>
+ <li><span class="chk-sm">✓</span>Additional $100 arcade card</li>
+ <li><span class="chk-sm">✓</span>Snack box included</li>
+ </ul>
+ </div>
+ </div>
+ <div class="sidebar-card" style="max-width:480px;">
+ <div class="sidebar-card-title">Supper pricing (if added separately)</div>
+ <div class="order-row"><span class="order-row-name">Adult supper — per person, per
+night</span><span class="order-row-price">$28</span></div>
+ <div class="order-row" style="border:none;"><span class="order-row-name">Child supper — per
+person, per night</span><span class="order-row-price">$18</span></div>
+ <div class="divider"></div>
+ <div class="text-muted">You can add supper per night, per person on the next step if you choose
+Base.</div>
+ </div>
+ </div>
+ <div class="footer-bar">
+ <div class="footer-info">Step 3 of 5 &nbsp;·&nbsp; <strong id="footer-super">Base
+Package</strong></div>
+ <div class="footer-btns">
+ <button class="btn-back" onclick="goTo(2)">← Back</button>
+ <button class="btn-next" onclick="goTo(4)">Next: add-ons →</button>
+ </div>
+ </div>
 </div>
-
-
-<!-- ════════════════════════════
-     STEP 4 — ADD-ONS
-════════════════════════════ -->
+<!-- ══════════════════════════════
+ STEP 4 — ADD-ONS
+══════════════════════════════ -->
 <div class="step-page" id="step4">
-  <div class="booking-header">
-    <div class="booking-title">Extras &amp; tickets</div>
-    <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
-    <div class="progress-track">
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room selected</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Guests</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Supersize</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle active">4</div><div class="prog-text active">Add-ons</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text inactive">Checkout</div></div>
-    </div>
-  </div>
-
-  <div class="booking-body">
-    <div class="two-col">
-      <div>
-        <div class="section-label">Step 4 of 5</div>
-        <div class="section-title">Customize your stay</div>
-        <div class="section-sub">All add-ons are optional. Meals are 100% Kosher, catered by Boosur.</div>
-
-        <div class="addons-grid">
-
-          <div class="addon-card" id="addon-waterpark">
-            <div class="addon-icon blue">🌊</div>
-            <div class="addon-body">
-              <div class="addon-name">Extra waterpark tickets</div>
-              <div class="addon-desc">Additional access to the Kartrite Indoor Waterpark during your stay.</div>
-              <div style="margin-bottom:8px;">
-                <div style="font-size:11px;color:var(--gray-400);margin-bottom:4px;">Choose nights:</div>
-                <div class="arcade-options" id="wp-opts">
-                  <div class="arcade-opt selected" onclick="selectWPopt(this,'Mon+Tue','$80')">Mon + Tue — $80</div>
-                  <div class="arcade-opt" onclick="selectWPopt(this,'Tue only','$70')">Tue only — $70</div>
-                </div>
-              </div>
-              <div class="addon-footer">
-                <div class="addon-price" id="wp-price">$80</div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('waterpark',-1)">−</button>
-                  <span class="qty-num" id="addon-waterpark-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('waterpark',1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="addon-card" id="addon-supper">
-            <div class="addon-icon gold">🍽️</div>
-            <div class="addon-body">
-              <div class="addon-name">Supper <span class="tag tag-new">per person</span></div>
-              <div class="addon-desc">Delicious Kosher supper catered by Boosur, including sukkah dining. Priced per person per night.</div>
-              <div style="font-size:11px;color:var(--gray-400);margin-bottom:6px;">Adult $28/night · Child $18/night</div>
-              <div class="addon-footer">
-                <div>
-                  <div style="font-size:11px;color:var(--gray-400);">Adults × nights</div>
-                  <div class="addon-price" id="supper-adult-price">$0</div>
-                </div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('supper-adult',-1)">−</button>
-                  <span class="qty-num" id="addon-supper-adult-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('supper-adult',1)">+</button>
-                </div>
-              </div>
-              <div class="addon-footer" style="margin-top:6px;">
-                <div>
-                  <div style="font-size:11px;color:var(--gray-400);">Children × nights</div>
-                  <div class="addon-price" id="supper-child-price">$0</div>
-                </div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('supper-child',-1)">−</button>
-                  <span class="qty-num" id="addon-supper-child-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('supper-child',1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="addon-card" id="addon-arcade">
-            <div class="addon-icon green">🎮</div>
-            <div class="addon-body">
-              <div class="addon-name">Arcade card</div>
-              <div class="addon-desc">Add more arcade fun for the whole family. Choose your card value.</div>
-              <div style="margin-bottom:8px;">
-                <div style="font-size:11px;color:var(--gray-400);margin-bottom:4px;">Card value:</div>
-                <div class="arcade-options" id="arcade-opts">
-                  <div class="arcade-opt selected" onclick="selectArcadeOpt(this,100)">$100</div>
-                  <div class="arcade-opt" onclick="selectArcadeOpt(this,50)">$50</div>
-                  <div class="arcade-opt" onclick="selectArcadeOpt(this,20)">$20</div>
-                </div>
-              </div>
-              <div class="addon-footer">
-                <div class="addon-price" id="arcade-price">$100</div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('arcade',-1)">−</button>
-                  <span class="qty-num" id="addon-arcade-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('arcade',1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="addon-card" id="addon-breakfast">
-            <div class="addon-icon blue">☕</div>
-            <div class="addon-body">
-              <div class="addon-name">Additional breakfast</div>
-              <div class="addon-desc">Need more breakfast than what's included? Add extra per person.</div>
-              <div class="addon-footer">
-                <div class="addon-price">$18 / person</div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('breakfast',-1)">−</button>
-                  <span class="qty-num" id="addon-breakfast-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('breakfast',1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="addon-card" id="addon-snack">
-            <div class="addon-icon coral">🍬</div>
-            <div class="addon-body">
-              <div class="addon-name">Snack box</div>
-              <div class="addon-desc">A variety of drinks, snacks, candy and treats — perfect for your stay.</div>
-              <div class="addon-footer">
-                <div class="addon-price">$25 / room</div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('snack',-1)">−</button>
-                  <span class="qty-num" id="addon-snack-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('snack',1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="addon-card" id="addon-daypass" style="border-top:3px solid var(--green);border-radius:0 0 var(--radius-lg) var(--radius-lg);border-top-left-radius:0;border-top-right-radius:0;position:relative;">
-            <div style="position:absolute;top:-13px;left:14px;background:var(--green);color:#fff;font-size:10px;font-weight:500;padding:2px 10px;border-radius:4px;">Day Pass Bundle</div>
-            <div class="addon-icon green">🎫</div>
-            <div class="addon-body">
-              <div class="addon-name">Day Pass Bundle <span class="tag tag-new">New</span></div>
-              <div class="addon-desc">Waterpark + Supper + $20 Arcade Card. Perfect for local day guests joining you.</div>
-              <div style="font-size:11px;color:var(--gray-400);margin-bottom:6px;">Adult $55 · Child $40</div>
-              <div class="addon-footer">
-                <div class="addon-price">from $40</div>
-                <div class="addon-qty">
-                  <button class="qty-btn" onclick="changeAddon('daypass',-1)">−</button>
-                  <span class="qty-num" id="addon-daypass-qty">0</span>
-                  <button class="qty-btn" onclick="changeAddon('daypass',1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div>
-        <div class="sidebar-card">
-          <div class="sidebar-card-title">Add-ons total</div>
-          <div id="addon-summary-rows">
-            <div class="text-muted">No add-ons selected yet.</div>
-          </div>
-          <div class="divider"></div>
-          <div class="order-row" style="border:none;">
-            <span class="order-row-name" style="font-weight:500;">Add-ons subtotal</span>
-            <span class="order-row-price" id="addon-total-display">$0</span>
-          </div>
-        </div>
-        <div class="sidebar-card">
-          <div class="sidebar-card-title">Kosher meals note</div>
-          <div class="text-muted" style="line-height:1.6;">All meals are 100% Kosher and catered by Boosur. Supper includes sukkah dining. Fresh, quality ingredients.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-info">Step 4 of 5 &nbsp;·&nbsp; Add-ons: <strong id="footer-addons">$0</strong></div>
-    <div class="footer-btns">
-      <button class="btn-back" onclick="goTo(3)">← Back</button>
-      <button class="btn-next" onclick="goTo(5)">Next: review &amp; checkout →</button>
-    </div>
-  </div>
+ <div class="booking-header">
+ <div class="booking-title">Extras &amp; tickets</div>
+ <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
+ <div class="prog-track">
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room
+selected</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text
+done">Guests</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text
+done">Supersize</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle active">4</div><div class="prog-text active">Addons</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle inactive">5</div><div class="prog-text
+inactive">Checkout</div></div>
+ </div>
+ </div>
+ <div class="booking-body">
+ <div class="two-col">
+ <div>
+ <div class="section-label">Step 4 of 5</div>
+ <div class="section-title">Customize your stay</div>
+ <div class="section-sub">All add-ons optional. Meals 100% Kosher, catered by Boosur.</div>
+ <div class="addons-grid">
+ <!-- Waterpark tickets -->
+ <div class="addon-card" id="addon-waterpark">
+ <div class="addon-header">
+ <div class="addon-icon blue">�</div>
+ <div class="addon-name">Extra waterpark tickets</div>
+ </div>
+ <div class="addon-desc">Additional access to the Kartrite Indoor Waterpark. Choose per night
+and split by men/women.</div>
+ <!-- Monday night -->
+ <div class="night-section">
+ <div class="night-label">�Monday night</div>
+ <div class="night-grid">
+ <div class="person-row">
+ <span class="person-label">Men</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeWP('mon','men',-1)">−</button>
+ <span class="mini-num" id="wp-mon-men">0</span>
+ <button class="mini-btn" onclick="changeWP('mon','men',1)">+</button>
+ </div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Women</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeWP('mon','women',-1)">−</button>
+ <span class="mini-num" id="wp-mon-women">0</span>
+ <button class="mini-btn" onclick="changeWP('mon','women',1)">+</button>
+ </div>
+ </div>
+ </div>
+ <div class="night-subtotal" id="wp-mon-sub">$0 · 0 tickets</div>
+ </div>
+ <!-- Tuesday night -->
+ <div class="night-section">
+ <div class="night-label">�Tuesday night</div>
+ <div class="night-grid">
+ <div class="person-row">
+ <span class="person-label">Men</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeWP('tue','men',-1)">−</button>
+ <span class="mini-num" id="wp-tue-men">0</span>
+ <button class="mini-btn" onclick="changeWP('tue','men',1)">+</button>
+ </div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Women</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeWP('tue','women',-1)">−</button>
+ <span class="mini-num" id="wp-tue-women">0</span>
+ <button class="mini-btn" onclick="changeWP('tue','women',1)">+</button>
+ </div>
+ </div>
+ </div>
+ <div class="night-subtotal" id="wp-tue-sub">$0 · 0 tickets</div>
+ </div>
+ <div class="addon-total-row">
+ <span class="addon-total-label">Waterpark tickets total</span>
+ <span class="addon-total-val" id="wp-total">$0</span>
+ </div>
+ </div>
+ <!-- Supper -->
+ <div class="addon-card" id="addon-supper">
+ <div class="addon-header">
+ <div class="addon-icon gold"> </div>
+ <div class="addon-name">Supper <span class="tag tag-new">per person / night</span></div>
+ </div>
+ <div class="addon-desc">Kosher supper by Boosur with sukkah dining. Choose per night how
+many adults &amp; children.</div>
+ <!-- Monday supper -->
+ <div class="night-section">
+ <div class="night-label"> Monday night supper</div>
+ <div class="night-grid">
+ <div class="person-row">
+ <span class="person-label">Adults ($28)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('supper','mon','adults',-1)">−</button>
+ <span class="mini-num" id="supper-mon-adults">0</span>
+ <button class="mini-btn" onclick="changeMeal('supper','mon','adults',1)">+</button>
+ </div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Children ($18)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('supper','mon','children',-1)">−</button>
+ <span class="mini-num" id="supper-mon-children">0</span>
+ <button class="mini-btn" onclick="changeMeal('supper','mon','children',1)">+</button>
+ </div>
+ </div>
+ </div>
+ <div class="night-subtotal" id="supper-mon-sub">$0</div>
+ </div>
+ <!-- Tuesday supper -->
+ <div class="night-section">
+ <div class="night-label"> Tuesday night supper</div>
+ <div class="night-grid">
+ <div class="person-row">
+ <span class="person-label">Adults ($28)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('supper','tue','adults',-1)">−</button>
+ <span class="mini-num" id="supper-tue-adults">0</span>
+ <button class="mini-btn" onclick="changeMeal('supper','tue','adults',1)">+</button>
+ </div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Children ($18)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('supper','tue','children',-1)">−</button>
+ <span class="mini-num" id="supper-tue-children">0</span>
+ <button class="mini-btn" onclick="changeMeal('supper','tue','children',1)">+</button>
+ </div>
+ </div>
+ </div>
+ <div class="night-subtotal" id="supper-tue-sub">$0</div>
+ </div>
+ <div class="addon-total-row">
+ <span class="addon-total-label">Supper total</span>
+ <span class="addon-total-val" id="supper-total">$0</span>
+ </div>
+ </div>
+ <!-- Extra Breakfast -->
+ <div class="addon-card" id="addon-breakfast">
+ <div class="addon-header">
+ <div class="addon-icon blue">�</div>
+ <div class="addon-name">Extra breakfast <span class="tag tag-new">per person /
+night</span></div>
+ </div>
+ <div class="addon-desc">Breakfast is included for your group, but you can add extra guests per
+night.</div>
+ <!-- Monday breakfast -->
+ <div class="night-section">
+ <div class="night-label">☀ Monday morning</div>
+ <div class="night-grid">
+ <div class="person-row">
+ <span class="person-label">Adults ($18)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('bfast','mon','adults',-1)">−</button>
+ <span class="mini-num" id="bfast-mon-adults">0</span>
+ <button class="mini-btn" onclick="changeMeal('bfast','mon','adults',1)">+</button>
+ </div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Children ($12)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('bfast','mon','children',-1)">−</button>
+ <span class="mini-num" id="bfast-mon-children">0</span>
+ <button class="mini-btn" onclick="changeMeal('bfast','mon','children',1)">+</button>
+ </div>
+ </div>
+ </div>
+ <div class="night-subtotal" id="bfast-mon-sub">$0</div>
+ </div>
+ <!-- Tuesday breakfast -->
+ <div class="night-section">
+ <div class="night-label">☀ Tuesday morning</div>
+ <div class="night-grid">
+ <div class="person-row">
+ <span class="person-label">Adults ($18)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('bfast','tue','adults',-1)">−</button>
+ <span class="mini-num" id="bfast-tue-adults">0</span>
+ <button class="mini-btn" onclick="changeMeal('bfast','tue','adults',1)">+</button>
+ </div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Children ($12)</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeMeal('bfast','tue','children',-1)">−</button>
+ <span class="mini-num" id="bfast-tue-children">0</span>
+ <button class="mini-btn" onclick="changeMeal('bfast','tue','children',1)">+</button>
+ </div>
+ </div>
+ </div>
+ <div class="night-subtotal" id="bfast-tue-sub">$0</div>
+ </div>
+ <div class="addon-total-row">
+ <span class="addon-total-label">Extra breakfast total</span>
+ <span class="addon-total-val" id="bfast-total">$0</span>
+ </div>
+ </div>
+ <!-- Arcade card -->
+ <div class="addon-card" id="addon-arcade">
+ <div class="addon-header">
+ <div class="addon-icon green">�</div>
+ <div class="addon-name">Arcade card</div>
+ </div>
+ <div class="addon-desc">Add more arcade fun for the family. Choose your card value
+below.</div>
+ <div class="opt-tabs" id="arcade-tabs">
+ <div class="opt-tab selected" onclick="selectArcade(this,100)">$100</div>
+ <div class="opt-tab" onclick="selectArcade(this,50)">$50</div>
+ <div class="opt-tab" onclick="selectArcade(this,20)">$20</div>
+ </div>
+ <div class="person-row">
+ <span class="person-label">Quantity</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeSimple('arcade',-1)">−</button>
+ <span class="mini-num" id="arcade-qty">0</span>
+ <button class="mini-btn" onclick="changeSimple('arcade',1)">+</button>
+ </div>
+ </div>
+ <div class="addon-total-row">
+ <span class="addon-total-label">Arcade total</span>
+ <span class="addon-total-val" id="arcade-total">$0</span>
+ </div>
+ </div>
+ <!-- Snack box -->
+ <div class="addon-card" id="addon-snack">
+ <div class="addon-header">
+ <div class="addon-icon coral">�</div>
+ <div class="addon-name">Snack box</div>
+ </div>
+ <div class="addon-desc">Variety of drinks, snacks, candy and treats — perfect for your
+room.</div>
+ <div class="person-row">
+ <span class="person-label">$25 per box</span>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeSimple('snack',-1)">−</button>
+ <span class="mini-num" id="snack-qty">0</span>
+ <button class="mini-btn" onclick="changeSimple('snack',1)">+</button>
+ </div>
+ </div>
+ <div class="addon-total-row">
+ <span class="addon-total-label">Snack box total</span>
+ <span class="addon-total-val" id="snack-total">$0</span>
+ </div>
+ </div>
+ <!-- Day Pass Bundle -->
+ <div class="addon-card" id="addon-daypass" style="border-top:3px solid var(--
+green);position:relative;">
+ <div style="position:absolute;top:-13px;left:14px;background:var(--green);color:#fff;fontsize:10px;font-weight:500;padding:2px 10px;border-radius:4px;">New — Day Pass Bundle</div>
+ <div class="addon-header">
+ <div class="addon-icon green">�</div>
+ <div class="addon-name">Day Pass Bundle <span class="tag tag-new">For day
+guests</span></div>
+ </div>
+ <div class="addon-desc">Waterpark + Supper + $20 Arcade Card. Perfect for local or day-only
+guests joining you.</div>
+ <div class="dp-person-row">
+ <div>
+ <div class="dp-person-info">Adult day pass</div>
+ <div class="dp-person-price">Waterpark + Supper + $20 arcade — $55</div>
+ </div>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeDP('adult',-1)">−</button>
+ <span class="mini-num" id="dp-adult-qty">0</span>
+ <button class="mini-btn" onclick="changeDP('adult',1)">+</button>
+ </div>
+ </div>
+ <div class="dp-person-row">
+ <div>
+ <div class="dp-person-info">Child day pass</div>
+ <div class="dp-person-price">Waterpark + Supper + $20 arcade — $40</div>
+ </div>
+ <div class="mini-counter">
+ <button class="mini-btn" onclick="changeDP('child',-1)">−</button>
+ <span class="mini-num" id="dp-child-qty">0</span>
+ <button class="mini-btn" onclick="changeDP('child',1)">+</button>
+ </div>
+ </div>
+ <div class="addon-total-row">
+ <span class="addon-total-label">Day pass total</span>
+ <span class="addon-total-val" id="dp-total">$0</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div>
+ <div class="sidebar-card">
+ <div class="sidebar-card-title">Add-ons summary</div>
+ <div id="addon-summary-rows"><div class="text-muted">No add-ons selected yet.</div></div>
+ <div class="divider"></div>
+ <div class="order-row" style="border:none;">
+ <span class="order-row-name" style="font-weight:500;">Add-ons subtotal</span>
+ <span class="order-row-price" id="addon-total-display">$0</span>
+ </div>
+ </div>
+ <div class="sidebar-card">
+ <div class="sidebar-card-title">Kosher meals</div>
+ <div class="text-muted" style="line-height:1.7;">All meals 100% Kosher, catered by Boosur. Supper
+includes sukkah dining. Fresh quality ingredients every night.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bar">
+ <div class="footer-info">Step 4 of 5 &nbsp;·&nbsp; Add-ons: <strong id="footeraddons">$0</strong></div>
+ <div class="footer-btns">
+ <button class="btn-back" onclick="goTo(3)">← Back</button>
+ <button class="btn-next" onclick="goTo(5)">Next: review &amp; checkout →</button>
+ </div>
+ </div>
 </div>
-
-
-<!-- ════════════════════════════
-     STEP 5 — CHECKOUT
-════════════════════════════ -->
+<!-- ══════════════════════════════
+ STEP 5 — CHECKOUT
+══════════════════════════════ -->
 <div class="step-page" id="step5">
-  <div class="booking-header">
-    <div class="booking-title">Review &amp; checkout</div>
-    <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
-    <div class="progress-track">
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room selected</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Guests</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Supersize</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Add-ons</div></div>
-      <div class="prog-line"></div>
-      <div class="prog-item"><div class="prog-circle active">5</div><div class="prog-text active">Checkout</div></div>
-    </div>
-  </div>
-
-  <div class="booking-body">
-    <div class="checkout-layout">
-      <div>
-        <div class="section-label">Step 5 of 5</div>
-        <div class="section-title">Your details</div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">Guest information</div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">First name</label>
-              <input class="form-input" type="text" placeholder="First name">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Last name</label>
-              <input class="form-input" type="text" placeholder="Last name">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Email address</label>
-              <input class="form-input" type="email" placeholder="your@email.com">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Phone number</label>
-              <input class="form-input" type="tel" placeholder="+1 (555) 000-0000">
-            </div>
-          </div>
-        </div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">Special requests</div>
-          <div class="form-group">
-            <label class="form-label">Any dietary needs, accessibility requirements, or notes?</label>
-            <textarea class="form-input" rows="3" placeholder="Optional — let us know anything important for your stay..." style="resize:vertical;"></textarea>
-          </div>
-        </div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">Payment</div>
-          <div class="banner banner-blue" style="margin-bottom:16px;">
-            <span class="banner-icon">🔒</span>
-            <div>Secure checkout powered by Shopify. Your payment details are encrypted and never stored.</div>
-          </div>
-          <div class="form-row">
-            <div class="form-group full">
-              <label class="form-label">Card number</label>
-              <input class="form-input" type="text" placeholder="1234 5678 9012 3456">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Expiry date</label>
-              <input class="form-input" type="text" placeholder="MM / YY">
-            </div>
-            <div class="form-group">
-              <label class="form-label">CVV</label>
-              <input class="form-input" type="text" placeholder="123">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group full">
-              <label class="form-label">Name on card</label>
-              <input class="form-input" type="text" placeholder="Full name as on card">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="order-summary">
-          <div class="order-title">Order summary</div>
-          <div class="order-row"><span class="order-row-name" id="co-room">Two Queen Room</span><span class="order-row-price" id="co-room-price">$1,199</span></div>
-          <div class="order-row"><span class="order-row-name">Breakfast (2 nights)</span><span class="order-row-price" style="color:var(--green);">Included</span></div>
-          <div class="order-row"><span class="order-row-name">Waterpark tickets</span><span class="order-row-price" style="color:var(--green);">Included</span></div>
-          <div class="order-row"><span class="order-row-name">$100 arcade card</span><span class="order-row-price" style="color:var(--green);">Included</span></div>
-          <div id="co-super-row" style="display:none;" class="order-row"><span class="order-row-name">Supersize upgrade</span><span class="order-row-price" id="co-super-price"></span></div>
-          <div id="co-addons-section"></div>
-          <div class="order-total">
-            <span class="order-total-label">Total</span>
-            <span class="order-total-price" id="co-total">$1,199</span>
-          </div>
-          <button class="confirm-btn" onclick="confirmBooking()">Confirm &amp; pay</button>
-          <div class="refund-note">Full refund available up to 7 days before the event. Questions? Email sysevents3@gmail.com</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bar">
-    <div class="footer-info">Final step &nbsp;·&nbsp; Total: <strong id="footer-total">$1,199</strong></div>
-    <div class="footer-btns">
-      <button class="btn-back" onclick="goTo(4)">← Back</button>
-      <button class="btn-next" onclick="confirmBooking()">Confirm &amp; pay</button>
-    </div>
-  </div>
+ <div class="booking-header">
+ <div class="booking-title">Review &amp; checkout</div>
+ <div class="booking-dates">Sep 28 – Sep 30, 2026 &nbsp;·&nbsp; 2 nights</div>
+ <div class="prog-track">
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Room
+selected</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text
+done">Guests</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text
+done">Supersize</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle done">✓</div><div class="prog-text done">Addons</div></div>
+ <div class="prog-line"></div>
+ <div class="prog-item"><div class="prog-circle active">5</div><div class="prog-text
+active">Checkout</div></div>
+ </div>
+ </div>
+ <div class="booking-body">
+ <div class="checkout-layout">
+ <div>
+ <div class="section-label">Step 5 of 5</div>
+ <div class="section-title">Your details</div>
+ <div class="checkout-section">
+ <div class="checkout-section-title">Guest information</div>
+ <div class="form-row">
+ <div class="form-group"><label class="form-label">First name</label><input class="form-input"
+type="text" placeholder="First name"></div>
+ <div class="form-group"><label class="form-label">Last name</label><input class="form-input"
+type="text" placeholder="Last name"></div>
+ </div>
+ <div class="form-row">
+ <div class="form-group"><label class="form-label">Email</label><input class="form-input"
+type="email" placeholder="your@email.com"></div>
+ <div class="form-group"><label class="form-label">Phone</label><input class="form-input"
+type="tel" placeholder="+1 (555) 000-0000"></div>
+ </div>
+ </div>
+ <div class="checkout-section">
+ <div class="checkout-section-title">Special requests</div>
+ <div class="form-group">
+ <label class="form-label">Dietary needs, accessibility, or other notes?</label>
+ <textarea class="form-input" rows="3" placeholder="Optional..."
+style="resize:vertical;"></textarea>
+ </div>
+ </div>
+ <div class="checkout-section">
+ <div class="checkout-section-title">Payment</div>
+ <div class="banner banner-blue" style="margin-bottom:14px;"><span class="bannericon">�</span><div>Secure checkout powered by Shopify. Payment details encrypted and never
+stored.</div></div>
+ <div class="form-row">
+ <div class="form-group full"><label class="form-label">Card number</label><input class="forminput" type="text" placeholder="1234 5678 9012 3456"></div>
+ </div>
+ <div class="form-row">
+ <div class="form-group"><label class="form-label">Expiry</label><input class="form-input"
+type="text" placeholder="MM / YY"></div>
+ <div class="form-group"><label class="form-label">CVV</label><input class="form-input"
+type="text" placeholder="123"></div>
+ </div>
+ <div class="form-row">
+ <div class="form-group full"><label class="form-label">Name on card</label><input class="forminput" type="text" placeholder="Full name as on card"></div>
+ </div>
+ </div>
+ </div>
+ <div>
+ <div class="order-summary">
+ <div class="order-title">Order summary</div>
+ <div class="order-row"><span class="order-row-name" id="co-room">Two Queen
+Room</span><span class="order-row-price" id="co-room-price">$1,199</span></div>
+ <div class="order-row"><span class="order-row-name">Breakfast (all guests)</span><span
+class="order-row-price" style="color:var(--green);">Included</span></div>
+ <div class="order-row"><span class="order-row-name">Waterpark tickets</span><span
+class="order-row-price" style="color:var(--green);">Included</span></div>
+ <div class="order-row"><span class="order-row-name">$100 arcade card</span><span
+class="order-row-price" style="color:var(--green);">Included</span></div>
+ <div id="co-addons-section"></div>
+ <div class="order-total">
+ <span class="order-total-label">Total</span>
+ <span class="order-total-price" id="co-total">$1,199</span>
+ </div>
+ <button class="confirm-btn" onclick="confirmBooking()">Confirm &amp; pay</button>
+ <div class="refund-note">Full refund up to 7 days before event.<br>Questions? Email
+sysevents3@gmail.com</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bar">
+ <div class="footer-info">Final step &nbsp;·&nbsp; Total: <strong id="footertotal">$1,199</strong></div>
+ <div class="footer-btns">
+ <button class="btn-back" onclick="goTo(4)">← Back</button>
+ <button class="btn-next" onclick="confirmBooking()">Confirm &amp; pay</button>
+ </div>
+ </div>
 </div>
-
-
-<!-- ════════════════════════════
-     SUCCESS PAGE
-════════════════════════════ -->
+<!-- ══════════════════════════════
+ SUCCESS
+══════════════════════════════ -->
 <div class="step-page" id="step-success">
-  <div class="booking-body" style="max-width:600px;padding-top:48px;">
-    <div class="success-page">
-      <div class="success-circle">✓</div>
-      <div class="success-title">Booking confirmed!</div>
-      <div class="success-sub">Thank you for booking your Chol Hamoed stay at Kartrite Resort. A confirmation email has been sent to you.</div>
-      <div class="success-ref">
-        Booking reference
-        <strong id="booking-ref">KRT-2026-00000</strong>
-      </div>
-      <div class="sidebar-card" style="text-align:left;width:100%;max-width:400px;">
-        <div class="sidebar-card-title">Your booking</div>
-        <div class="order-row"><span class="order-row-name" id="sc-room">Two Queen Room</span><span class="order-row-price" id="sc-total">$1,199</span></div>
-        <div class="order-row"><span class="order-row-name">Sep 28 – Sep 30, 2026</span><span class="order-row-price">2 nights</span></div>
-        <div class="order-row" style="border:none;"><span class="order-row-name" id="sc-guests">4 guests</span><span class="order-row-price" style="color:var(--green);">Refundable</span></div>
-      </div>
-      <div class="text-muted" style="margin-top:12px;">Questions? Email <a href="mailto:sysevents3@gmail.com" style="color:var(--navy-mid);">sysevents3@gmail.com</a></div>
-    </div>
-  </div>
+ <div class="booking-body" style="max-width:600px;padding-top:48px;">
+ <div class="success-page">
+ <div class="success-circle">✓</div>
+ <div class="success-title">Booking confirmed!</div>
+ <div class="success-sub">Thank you for booking your Chol Hamoed stay at Kartrite Resort. A
+confirmation email is on its way.</div>
+ <div class="success-ref">Booking reference<strong id="booking-ref">KRT-2026-
+00000</strong></div>
+ <div class="sidebar-card" style="text-align:left;width:100%;max-width:420px;">
+ <div class="sidebar-card-title">Your stay</div>
+ <div class="order-row"><span class="order-row-name" id="sc-room">Two Queen
+Room</span><span class="order-row-price" id="sc-total">$1,199</span></div>
+ <div class="order-row"><span class="order-row-name">Sep 28 – Sep 30, 2026</span><span
+class="order-row-price">2 nights</span></div>
+ <div class="order-row" style="border:none;"><span class="order-row-name" id="sc-guests">4
+guests</span><span class="order-row-price" style="color:var(--green);">Refundable</span></div>
+ </div>
+ <div class="text-muted" style="margin-top:12px;">Questions? <a
+href="mailto:sysevents3@gmail.com" style="color:var(--navy-mid);">sysevents3@gmail.com</a></div>
+ </div>
+ </div>
 </div>
-
-
-<!-- ════════════════════════════
-     JAVASCRIPT
-════════════════════════════ -->
+<!-- ══════════════════════════════
+ JAVASCRIPT
+══════════════════════════════ -->
 <script>
-// ── State ──
-const state = {
-  roomId: 1,
-  roomName: 'Two Queen Room',
-  basePrice: 1199,
-  superPrice: 1799,
-  capacity: 6,
-  watermarkTickets: 4,
-  adults: 2,
-  children: 2,
-  supersize: false,
-  addons: {
-    waterpark: 0, wpPrice: 80,
-    supperAdult: 0, supperChild: 0,
-    arcade: 0, arcadeVal: 100,
-    breakfast: 0,
-    snack: 0,
-    daypass: 0
-  }
+// ── Room data ──
+const ROOMS = {
+ 1: { name:'Two Queen Room', base:1199, super:1799, sleeps:6, tickets:4, bfast:6 },
+ 2: { name:'King + Bunk Room', base:1499, super:2199, sleeps:8, tickets:6, bfast:8 },
+ 3: { name:'Two Bedroom Suite', base:1799, super:2499, sleeps:8, tickets:6, bfast:8 },
+ 4: { name:'Three Bedroom Suite',base:2699, super:0, sleeps:12, tickets:6, bfast:12 }
 };
-
-// ── Navigation ──
+// ── State ──
+const S = {
+ roomId: 1,
+ adults: 2, children: 2,
+ supersize: false,
+ wp: { mon:{men:0,women:0}, tue:{men:0,women:0} },
+ supper:{ mon:{adults:0,children:0}, tue:{adults:0,children:0} },
+ bfast: { mon:{adults:0,children:0}, tue:{adults:0,children:0} },
+ arcadeVal: 100, arcadeQty: 0,
+ snackQty: 0,
+ dp: { adult:0, child:0 }
+};
+// ── Navigate ──
 function goTo(step) {
-  document.querySelectorAll('.step-page').forEach(p => p.classList.remove('active'));
-  const target = step === 'success' ? document.getElementById('step-success') : document.getElementById('step' + step);
-  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
-  if (step === 3) updateSuperPage();
-  if (step === 5) updateCheckout();
+ document.querySelectorAll('.step-page').forEach(p => p.classList.remove('active'));
+ const id = step === 'success' ? 'step-success' : 'step' + step;
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+ if (step === 3) refreshSuperPage();
+ if (step === 5) refreshCheckout();
 }
-
 // ── Step 1: Room selection ──
-function selectRoom(id, name, base, superP, cap, tickets) {
-  state.roomId = id; state.roomName = name;
-  state.basePrice = base; state.superPrice = superP;
-  state.capacity = cap; state.watermarkTickets = tickets;
-
-  [1,2,3,4].forEach(i => {
-    const card = document.getElementById('rc-'+i);
-    const btn = document.getElementById('rbtn-'+i);
-    card.classList.remove('selected');
-    btn.textContent = 'Select';
-    btn.classList.remove('active');
-  });
-  document.getElementById('rc-'+id).classList.add('selected');
-  document.getElementById('rbtn-'+id).textContent = 'Selected';
-  document.getElementById('rbtn-'+id).classList.add('active');
-
-  document.getElementById('sel-name').textContent = name;
-  document.getElementById('sel-price').textContent = 'from $' + base.toLocaleString();
-  document.getElementById('footer-room').textContent = name;
-
-  updateCapacityUI();
-  document.getElementById('s2-room').textContent = name;
-  document.getElementById('s2-price').textContent = '$' + base.toLocaleString();
+function selectRoom(id) {
+ S.roomId = id;
+ const r = ROOMS[id];
+ [1,2,3,4].forEach(i => {
+ document.getElementById('rc-'+i).classList.remove('selected');
+ const b = document.getElementById('rbtn-'+i);
+ b.textContent = 'Select'; b.classList.remove('active');
+ });
+ document.getElementById('rc-'+id).classList.add('selected');
+ const btn = document.getElementById('rbtn-'+id);
+ btn.textContent = 'Selected'; btn.classList.add('active');
+ document.getElementById('sel-name').textContent = r.name;
+ document.getElementById('sel-price').textContent = 'from $' + r.base.toLocaleString();
+ document.getElementById('footer-room').textContent = r.name;
+ document.getElementById('s2-room').textContent = r.name;
+ document.getElementById('s2-price').textContent = '$' + r.base.toLocaleString();
+ updateCapacity();
 }
-
+// ── Modal ──
+let modalRoomId = 1;
+function openModal(id) {
+ modalRoomId = id;
+ const r = ROOMS[id];
+ document.getElementById('modal-room-name').textContent = r.name;
+ document.getElementById('modal-room-sub').textContent = 'Sleeps '+r.sleeps+' · '+r.tickets+'waterpark tickets';
+ document.getElementById('modal-base-price').textContent = '$'+r.base.toLocaleString();
+ const superRow = document.getElementById('modal-super-row');
+ if (r.super > 0) {
+ superRow.style.display='flex';
+ document.getElementById('modal-super-price').textContent = '$'+r.super.toLocaleString();
+ } else {
+ superRow.style.display='none';
+ }
+ document.getElementById('modal-sleeps').textContent = 'Up to '+r.sleeps+' guests';
+ document.getElementById('modal-incl-grid').innerHTML = `
+ <div class="modal-incl-item"><div class="mi-icon">�</div>2 nights stay</div>
+ <div class="modal-incl-item"><div class="mi-icon">�</div>${r.tickets} waterpark tickets</div>
+ <div class="modal-incl-item"><div class="mi-icon">�</div>Breakfast for ${r.bfast}</div>
+ <div class="modal-incl-item"><div class="mi-icon">�</div>$100 arcade card</div>
+ <div class="modal-incl-item"><div class="mi-icon">�</div>Sleeps ${r.sleeps}</div>
+ <div class="modal-incl-item"><div class="mi-icon">�</div>Refundable (7 days)</div>
+ `;
+ document.getElementById('modal-select-btn').textContent = S.roomId === id ? '✓ Currently selected' :
+'Select this room';
+ document.getElementById('details-modal').classList.remove('hidden');
+}
+function closeModal(e) { if(e.target.id==='details-modal') closeModalDirect(); }
+function closeModalDirect() { document.getElementById('details-modal').classList.add('hidden'); }
+function selectFromModal() { selectRoom(modalRoomId); closeModalDirect(); }
 // ── Step 2: Guests ──
-function changeGuest(type, delta) {
-  const total = state.adults + state.children;
-  if (type === 'adult') {
-    const next = state.adults + delta;
-    if (next < 1 || (state.children + next) > state.capacity) return;
-    state.adults = next;
-  } else {
-    const next = state.children + delta;
-    if (next < 0 || (state.adults + next) > state.capacity) return;
-    state.children = next;
-  }
-  updateCapacityUI();
+function changeGuest(type, d) {
+ const r = ROOMS[S.roomId];
+ if (type==='adult') {
+ const n = S.adults + d;
+ if (n<1 || n+S.children>r.sleeps) return;
+ S.adults = n;
+ } else {
+ const n = S.children + d;
+ if (n<0 || S.adults+n>r.sleeps) return;
+ S.children = n;
+ }
+ updateCapacity();
 }
-
-function updateCapacityUI() {
-  const total = state.adults + state.children;
-  document.getElementById('adult-count').textContent = state.adults;
-  document.getElementById('child-count').textContent = state.children;
-  document.getElementById('cap-fraction').textContent = total + ' / ' + state.capacity + ' guests';
-  document.getElementById('capacity-label').textContent = state.capacity + ' guests';
-  const pct = Math.round((total / state.capacity) * 100);
-  const fill = document.getElementById('cap-fill');
-  fill.style.width = pct + '%';
-  fill.style.background = pct >= 100 ? '#E24B4A' : pct >= 80 ? '#EF9F27' : '#1D9E75';
-  document.getElementById('footer-guests').textContent = total + ' guests';
-  document.getElementById('s2-guests').textContent = total + ' guests · ' + state.adults + ' adults, ' + state.children + ' children';
-  document.getElementById('adult-plus').disabled = total >= state.capacity;
-  document.getElementById('child-plus').disabled = total >= state.capacity;
-  document.getElementById('adult-minus').disabled = state.adults <= 1;
-  document.getElementById('child-minus').disabled = state.children <= 0;
+function updateCapacity() {
+ const r = ROOMS[S.roomId];
+ const total = S.adults + S.children;
+ document.getElementById('adult-count').textContent = S.adults;
+ document.getElementById('child-count').textContent = S.children;
+ document.getElementById('cap-fraction').textContent = total+' / '+r.sleeps+' guests';
+ document.getElementById('capacity-label').textContent = r.sleeps+' guests';
+ const pct = Math.round(total/r.sleeps*100);
+ const fill = document.getElementById('cap-fill');
+ fill.style.width = pct+'%';
+ fill.style.background = pct>=100?'#E24B4A':pct>=80?'#EF9F27':'#1D9E75';
+ document.getElementById('footer-guests').textContent = total+' guests';
+ document.getElementById('s2-guests').textContent = total+' guests · '+S.adults+' adults, '+S.children+'children';
+ document.getElementById('adult-plus').disabled = total>=r.sleeps;
+ document.getElementById('child-plus').disabled = total>=r.sleeps;
+ document.getElementById('adult-minus').disabled = S.adults<=1;
+ document.getElementById('child-minus').disabled = S.children<=0;
 }
-
 // ── Step 3: Supersize ──
-function updateSuperPage() {
-  const hasSuper = state.superPrice > 0;
-  const note = document.getElementById('supersize-note');
-  const superCard = document.getElementById('super-up');
-  note.style.display = hasSuper ? 'none' : 'flex';
-  superCard.style.opacity = hasSuper ? '1' : '0.4';
-  superCard.style.pointerEvents = hasSuper ? 'auto' : 'none';
-  document.getElementById('base-price-display').innerHTML = '$' + state.basePrice.toLocaleString() + ' <span>total</span>';
-  document.getElementById('super-price-display').innerHTML = hasSuper ? '$' + state.superPrice.toLocaleString() + ' <span>total</span>' : 'Not available';
-  if (!hasSuper && state.supersize) { state.supersize = false; selectSuper('base'); }
+function refreshSuperPage() {
+ const r = ROOMS[S.roomId];
+ const hasSuper = r.super > 0;
+ document.getElementById('no-super-banner').style.display = hasSuper?'none':'flex';
+ document.getElementById('super-up').style.opacity = hasSuper?'1':'0.4';
+ document.getElementById('super-up').style.pointerEvents = hasSuper?'auto':'none';
+ document.getElementById('base-price-display').innerHTML = '$'+r.base.toLocaleString()+'<span>total</span>';
+ document.getElementById('super-price-display').innerHTML = hasSuper?'$'+r.super.toLocaleString()+'<span>total</span>':'Not available';
+ if(!hasSuper) { S.supersize=false; }
+ document.getElementById('super-base').classList.toggle('selected',!S.supersize);
+ document.getElementById('super-up').classList.toggle('selected',S.supersize);
+ document.getElementById('footer-super').textContent = S.supersize?'Supersize selected':'BasePackage';
 }
-
-function selectSuper(choice) {
-  state.supersize = (choice === 'super') && state.superPrice > 0;
-  document.getElementById('super-base').classList.toggle('selected', !state.supersize);
-  document.getElementById('super-up').classList.toggle('selected', state.supersize);
-  document.getElementById('footer-super').textContent = state.supersize ? 'Supersize selected' : 'Base Package selected';
+function selectSuper(c) {
+ const r = ROOMS[S.roomId];
+ S.supersize = c==='super' && r.super>0;
+ document.getElementById('super-base').classList.toggle('selected',!S.supersize);
+ document.getElementById('super-up').classList.toggle('selected',S.supersize);
+ document.getElementById('footer-super').textContent = S.supersize?'Supersize selected':'BasePackage';
 }
-
-// ── Step 4: Add-ons ──
-function changeAddon(type, delta) {
-  const a = state.addons;
-  if (type === 'waterpark') { a.waterpark = Math.max(0, a.waterpark + delta); }
-  else if (type === 'supper-adult') { a.supperAdult = Math.max(0, a.supperAdult + delta); }
-  else if (type === 'supper-child') { a.supperChild = Math.max(0, a.supperChild + delta); }
-  else if (type === 'arcade') { a.arcade = Math.max(0, a.arcade + delta); }
-  else if (type === 'breakfast') { a.breakfast = Math.max(0, a.breakfast + delta); }
-  else if (type === 'snack') { a.snack = Math.max(0, a.snack + delta); }
-  else if (type === 'daypass') { a.daypass = Math.max(0, a.daypass + delta); }
-  updateAddonUI();
+// ── Step 4: Waterpark ──
+function changeWP(night, gender, d) {
+ S.wp[night][gender] = Math.max(0, S.wp[night][gender]+d);
+ refreshWP();
 }
-
-function selectWPopt(el, label, price) {
-  document.querySelectorAll('#wp-opts .arcade-opt').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  state.addons.wpPrice = parseInt(price.replace('$',''));
-  document.getElementById('wp-price').textContent = price;
-  updateAddonUI();
+function refreshWP() {
+ ['mon','tue'].forEach(n => {
+ const label = n==='mon'?'Monday':'Tuesday';
+ const total = S.wp[n].men + S.wp[n].women;
+ const price = n==='mon'?80:70;
+ document.getElementById('wp-'+n+'-men').textContent = S.wp[n].men;
+ document.getElementById('wp-'+n+'-women').textContent = S.wp[n].women;
+ document.getElementById('wp-'+n+'-sub').textContent = '$'+(total*price)+' · '+total+' tickets($'+price+'/ticket)';
+ });
+ const monTotal = (S.wp.mon.men+S.wp.mon.women)*80;
+ const tueTotal = (S.wp.tue.men+S.wp.tue.women)*70;
+ document.getElementById('wp-total').textContent = '$'+(monTotal+tueTotal);
+ document.getElementById('addon-waterpark').classList.toggle('in-cart',(monTotal+tueTotal)>0);
+ refreshAddonSummary();
 }
-
-function selectArcadeOpt(el, val) {
-  document.querySelectorAll('#arcade-opts .arcade-opt').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  state.addons.arcadeVal = val;
-  document.getElementById('arcade-price').textContent = '$' + val;
-  updateAddonUI();
+// ── Step 4: Meals ──
+const MEAL_PRICES = { supper:{adults:28,children:18}, bfast:{adults:18,children:12} };
+function changeMeal(type, night, person, d) {
+ S[type][night][person] = Math.max(0, S[type][night][person]+d);
+ refreshMeals(type);
 }
-
-function updateAddonUI() {
-  const a = state.addons;
-  document.getElementById('addon-waterpark-qty').textContent = a.waterpark;
-  document.getElementById('addon-supper-adult-qty').textContent = a.supperAdult;
-  document.getElementById('addon-supper-child-qty').textContent = a.supperChild;
-  document.getElementById('addon-arcade-qty').textContent = a.arcade;
-  document.getElementById('addon-breakfast-qty').textContent = a.breakfast;
-  document.getElementById('addon-snack-qty').textContent = a.snack;
-  document.getElementById('addon-daypass-qty').textContent = a.daypass;
-
-  const supperAdultTotal = a.supperAdult * 28 * 2;
-  const supperChildTotal = a.supperChild * 18 * 2;
-  document.getElementById('supper-adult-price').textContent = '$' + supperAdultTotal;
-  document.getElementById('supper-child-price').textContent = '$' + supperChildTotal;
-
-  const total = (a.waterpark * a.wpPrice) + supperAdultTotal + supperChildTotal +
-                (a.arcade * a.arcadeVal) + (a.breakfast * 18) + (a.snack * 25) + (a.daypass * 40);
-
-  document.getElementById('addon-total-display').textContent = '$' + total.toLocaleString();
-  document.getElementById('footer-addons').textContent = '$' + total.toLocaleString();
-
-  const rows = [];
-  if (a.waterpark > 0) rows.push(['Waterpark tickets ×' + a.waterpark, '$' + (a.waterpark * a.wpPrice)]);
-  if (a.supperAdult > 0) rows.push(['Adult supper ×' + a.supperAdult + ' (2 nights)', '$' + supperAdultTotal]);
-  if (a.supperChild > 0) rows.push(['Child supper ×' + a.supperChild + ' (2 nights)', '$' + supperChildTotal]);
-  if (a.arcade > 0) rows.push(['Arcade card $' + a.arcadeVal + ' ×' + a.arcade, '$' + (a.arcade * a.arcadeVal)]);
-  if (a.breakfast > 0) rows.push(['Extra breakfast ×' + a.breakfast, '$' + (a.breakfast * 18)]);
-  if (a.snack > 0) rows.push(['Snack box ×' + a.snack, '$' + (a.snack * 25)]);
-  if (a.daypass > 0) rows.push(['Day Pass ×' + a.daypass, '$' + (a.daypass * 40)]);
-
-  const container = document.getElementById('addon-summary-rows');
-  if (rows.length === 0) {
-    container.innerHTML = '<div class="text-muted">No add-ons selected yet.</div>';
-  } else {
-    container.innerHTML = rows.map(r => `<div class="order-row"><span class="order-row-name">${r[0]}</span><span class="order-row-price">${r[1]}</span></div>`).join('');
-  }
-
-  ['waterpark','supper','arcade','breakfast','snack','daypass'].forEach(k => {
-    const el = document.getElementById('addon-' + k);
-    if (!el) return;
-    const qty = k === 'supper' ? (a.supperAdult + a.supperChild) : a[k];
-    el.classList.toggle('in-cart', qty > 0);
-  });
+function refreshMeals(type) {
+ const p = MEAL_PRICES[type];
+ let grandTotal = 0;
+ ['mon','tue'].forEach(n => {
+ const a = S[type][n].adults, c = S[type][n].children;
+ const sub = a*p.adults + c*p.children;
+ grandTotal += sub;
+ const prefix = type==='supper'?'supper':'bfast';
+ document.getElementById(prefix+'-'+n+'-adults').textContent = a;
+ document.getElementById(prefix+'-'+n+'-children').textContent = c;
+ document.getElementById(prefix+'-'+n+'-sub').textContent = sub>0?'$'+sub+' ('+a+' adult'+(
+a!==1?'s':'')+', '+c+' child'+(c!==1?'ren':'')+')' :'$0';
+ });
+ document.getElementById((type==='supper'?'supper':'bfast')+'-total').textContent = '$'+grandTotal;
+ document.getElementById('addon-'+(type==='supper'?'supper':'breakfast')).classList.toggle('in-cart',
+grandTotal>0);
+ refreshAddonSummary();
 }
-
+// ── Step 4: Arcade ──
+function selectArcade(el, val) {
+ document.querySelectorAll('#arcade-tabs .opt-tab').forEach(t => t.classList.remove('selected'));
+ el.classList.add('selected');
+ S.arcadeVal = val;
+ refreshArcade();
+}
+function changeSimple(type, d) {
+ if(type==='arcade') { S.arcadeQty = Math.max(0, S.arcadeQty+d); refreshArcade(); }
+ if(type==='snack') { S.snackQty = Math.max(0, S.snackQty+d); refreshSnack(); }
+}
+function refreshArcade() {
+ document.getElementById('arcade-qty').textContent = S.arcadeQty;
+ const t = S.arcadeQty * S.arcadeVal;
+ document.getElementById('arcade-total').textContent = '$'+t;
+ document.getElementById('addon-arcade').classList.toggle('in-cart', t>0);
+ refreshAddonSummary();
+}
+function refreshSnack() {
+ document.getElementById('snack-qty').textContent = S.snackQty;
+ const t = S.snackQty * 25;
+ document.getElementById('snack-total').textContent = '$'+t;
+ document.getElementById('addon-snack').classList.toggle('in-cart', t>0);
+ refreshAddonSummary();
+}
+// ── Step 4: Day Pass ──
+function changeDP(type, d) {
+ S.dp[type] = Math.max(0, S.dp[type]+d);
+ refreshDP();
+}
+function refreshDP() {
+ document.getElementById('dp-adult-qty').textContent = S.dp.adult;
+ document.getElementById('dp-child-qty').textContent = S.dp.child;
+ const t = S.dp.adult*55 + S.dp.child*40;
+ document.getElementById('dp-total').textContent = '$'+t;
+ document.getElementById('addon-daypass').classList.toggle('in-cart', t>0);
+ refreshAddonSummary();
+}
+// ── Addon summary ──
+function calcAddonsTotal() {
+ const wpT = (S.wp.mon.men+S.wp.mon.women)*80 + (S.wp.tue.men+S.wp.tue.women)*70;
+ const supperT = ['mon','tue'].reduce((a,n)=>a+S.supper[n].adults*28+S.supper[n].children*18,0);
+ const bfastT = ['mon','tue'].reduce((a,n)=>a+S.bfast[n].adults*18+S.bfast[n].children*12,0);
+ const arcadeT = S.arcadeQty * S.arcadeVal;
+ const snackT = S.snackQty * 25;
+ const dpT = S.dp.adult*55 + S.dp.child*40;
+ return {wpT,supperT,bfastT,arcadeT,snackT,dpT, total:wpT+supperT+bfastT+arcadeT+snackT+dpT};
+}
+function refreshAddonSummary() {
+ const {wpT,supperT,bfastT,arcadeT,snackT,dpT,total} = calcAddonsTotal();
+ const rows = [];
+ if(wpT>0) rows.push(['Waterpark tickets','$'+wpT]);
+ if(supperT>0) rows.push(['Supper add-on','$'+supperT]);
+ if(bfastT>0) rows.push(['Extra breakfast','$'+bfastT]);
+ if(arcadeT>0) rows.push(['Arcade $'+S.arcadeVal+' ×'+S.arcadeQty,'$'+arcadeT]);
+ if(snackT>0) rows.push(['Snack box ×'+S.snackQty,'$'+snackT]);
+ if(dpT>0) rows.push(['Day Pass ×'+(S.dp.adult+S.dp.child),'$'+dpT]);
+ const el = document.getElementById('addon-summary-rows');
+ el.innerHTML = rows.length ? rows.map(r=>`<div class="order-row"><span class="order-rowname">${r[0]}</span><span class="order-row-price">${r[1]}</span></div>`).join('') : '<div class="textmuted">No add-ons selected yet.</div>';
+ document.getElementById('addon-total-display').textContent = '$'+total;
+ document.getElementById('footer-addons').textContent = '$'+total;
+}
 // ── Step 5: Checkout ──
-function updateCheckout() {
-  const a = state.addons;
-  const roomPrice = state.supersize ? state.superPrice : state.basePrice;
-  const addonsTotal = (a.waterpark * a.wpPrice) + (a.supperAdult * 28 * 2) + (a.supperChild * 18 * 2) +
-                      (a.arcade * a.arcadeVal) + (a.breakfast * 18) + (a.snack * 25) + (a.daypass * 40);
-  const total = roomPrice + addonsTotal;
-
-  document.getElementById('co-room').textContent = state.roomName + (state.supersize ? ' (Supersize)' : '');
-  document.getElementById('co-room-price').textContent = '$' + roomPrice.toLocaleString();
-
-  const superRow = document.getElementById('co-super-row');
-  superRow.style.display = 'none';
-
-  const addonSec = document.getElementById('co-addons-section');
-  const rows = [];
-  if (a.waterpark > 0) rows.push(['Waterpark ×' + a.waterpark, '$' + (a.waterpark * a.wpPrice)]);
-  if (a.supperAdult > 0) rows.push(['Adult supper ×' + a.supperAdult, '$' + (a.supperAdult * 28 * 2)]);
-  if (a.supperChild > 0) rows.push(['Child supper ×' + a.supperChild, '$' + (a.supperChild * 18 * 2)]);
-  if (a.arcade > 0) rows.push(['Arcade $' + a.arcadeVal + ' ×' + a.arcade, '$' + (a.arcade * a.arcadeVal)]);
-  if (a.breakfast > 0) rows.push(['Breakfast ×' + a.breakfast, '$' + (a.breakfast * 18)]);
-  if (a.snack > 0) rows.push(['Snack box ×' + a.snack, '$' + (a.snack * 25)]);
-  if (a.daypass > 0) rows.push(['Day Pass ×' + a.daypass, '$' + (a.daypass * 40)]);
-  addonSec.innerHTML = rows.map(r => `<div class="order-row"><span class="order-row-name">${r[0]}</span><span class="order-row-price">${r[1]}</span></div>`).join('');
-
-  document.getElementById('co-total').textContent = '$' + total.toLocaleString();
-  document.getElementById('footer-total').textContent = '$' + total.toLocaleString();
+function refreshCheckout() {
+ const r = ROOMS[S.roomId];
+ const roomPrice = S.supersize ? r.super : r.base;
+ const {wpT,supperT,bfastT,arcadeT,snackT,dpT,total} = calcAddonsTotal();
+ const grand = roomPrice + total;
+ document.getElementById('co-room').textContent = r.name + (S.supersize?' (Supersize)':'');
+ document.getElementById('co-room-price').textContent = '$'+roomPrice.toLocaleString();
+ const rows = [];
+ if(wpT>0) rows.push(['Waterpark tickets','$'+wpT]);
+ if(supperT>0) rows.push(['Supper','$'+supperT]);
+ if(bfastT>0) rows.push(['Extra breakfast','$'+bfastT]);
+ if(arcadeT>0) rows.push(['Arcade cards','$'+arcadeT]);
+ if(snackT>0) rows.push(['Snack box','$'+snackT]);
+ if(dpT>0) rows.push(['Day Passes','$'+dpT]);
+ document.getElementById('co-addons-section').innerHTML = rows.map(r=>`<div class="orderrow"><span class="order-row-name">${r[0]}</span><span class="order-rowprice">${r[1]}</span></div>`).join('');
+ document.getElementById('co-total').textContent = '$'+grand.toLocaleString();
+ document.getElementById('footer-total').textContent = '$'+grand.toLocaleString();
 }
-
 // ── Confirm ──
 function confirmBooking() {
-  const ref = 'KRT-2026-' + Math.floor(10000 + Math.random() * 90000);
-  const total = (state.supersize ? state.superPrice : state.basePrice) +
-    (state.addons.waterpark * state.addons.wpPrice) + (state.addons.supperAdult * 56) +
-    (state.addons.supperChild * 36) + (state.addons.arcade * state.addons.arcadeVal) +
-    (state.addons.breakfast * 18) + (state.addons.snack * 25) + (state.addons.daypass * 40);
-  document.getElementById('booking-ref').textContent = ref;
-  document.getElementById('sc-room').textContent = state.roomName;
-  document.getElementById('sc-total').textContent = '$' + total.toLocaleString();
-  document.getElementById('sc-guests').textContent = (state.adults + state.children) + ' guests';
-  goTo('success');
+ const r = ROOMS[S.roomId];
+ const roomPrice = S.supersize ? r.super : r.base;
+ const {total} = calcAddonsTotal();
+ const grand = roomPrice + total;
+ document.getElementById('booking-ref').textContent = 'KRT-2026-'+Math.floor(10000+Math.random()*90000);
+ document.getElementById('sc-room').textContent = r.name;
+ document.getElementById('sc-total').textContent = '$'+grand.toLocaleString();
+ document.getElementById('sc-guests').textContent = (S.adults+S.children)+' guests';
+ goTo('success');
 }
-
 // ── Init ──
-updateCapacityUI();
-updateAddonUI();
+updateCapacity();
 </script>
 </body>
 </html>
